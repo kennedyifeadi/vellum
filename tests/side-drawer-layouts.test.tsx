@@ -430,6 +430,35 @@ describe('HTML to PDF download name', () => {
   });
 });
 
+describe('JPEG to PNG download name', () => {
+  beforeEach(() => useLayout('desktop'));
+
+  const jpeg = (name: string) => new File(['jpeg'], name, { type: 'image/jpeg' });
+
+  async function savedName(files: File[]) {
+    fetchMock.mockImplementation(async () => answer());
+    const clicked = jest.spyOn(HTMLAnchorElement.prototype, 'click');
+    const { container } = renderDrawer('jpg-to-png');
+    chooseFiles(container, files);
+    fireEvent.click(processButton());
+
+    await waitFor(() => expect(mockShowToast).toHaveBeenCalledWith(expect.stringContaining('processed successfully'), 'success'));
+    return (clicked.mock.contexts.at(-1) as HTMLAnchorElement).download;
+  }
+
+  it.each([
+    ['holiday.jpg', 'holiday.png'],
+    ['Scan 2026.JPEG', 'Scan 2026.png'],
+    ['archive.tar.jpg', 'archive.tar.png'],
+  ])('saves one converted %s as %s', async (name, expected) => {
+    expect(await savedName([jpeg(name)])).toBe(expected);
+  });
+
+  it('still saves several as images.zip', async () => {
+    expect(await savedName([jpeg('a.jpg'), jpeg('b.jpg')])).toBe('images.zip');
+  });
+});
+
 describe.each(['mobile', 'desktop'] as const)('Process button look at %s width', (layout) => {
   beforeEach(() => useLayout(layout));
 

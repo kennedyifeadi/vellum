@@ -905,6 +905,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
           const downloadName = selectedTool === 'compress-pdf' || (selectedTool === 'image-compress' && fileList.length === 1) ? `compressed_${fileList[0].name}` : 
                              selectedTool === 'docx-to-pdf' || selectedTool === 'image-to-pdf' ? `${baseName}.pdf` :
                              selectedTool === 'pdf-to-docx' ? `${baseName}.docx` :
+                             selectedTool === 'jpg-to-png' && fileList.length === 1 ? `${baseName}.png` :
                              (selectedTool === 'jpg-to-png' || selectedTool === 'image-compress') && fileList.length > 1 ? 'images.zip' :
                              `processed_${fileList[0].name}`;
           a.download = downloadName;
