@@ -9,6 +9,7 @@ jest.mock('next/headers', () => ({
 
 import * as brevo from '@getbrevo/brevo';
 import { createToken, getAuthSession, getAuthUserId } from '@/lib/auth/jwt';
+import dbConnect from '@/lib/db/mongoose';
 import User from '@/models/user';
 import { POST as completeProfile } from '../app/api/auth/complete-profile/route';
 import { PATCH as updateProfile } from '../app/api/user/profile/route';
@@ -196,4 +197,15 @@ it.each([undefined, null, ''])('profile leaves the name alone when it is %p', as
 
   expect(stored!.name).toBe('Ada');
   expect(stored!.currentGoal).toBe('Split PDFs');
+});
+
+it('profile answers a database failure with a generic 500 and logs the error', async () => {
+  const failure = new Error('MongoServerSelectionError: connect ECONNREFUSED 10.0.0.5:27017');
+  jest.mocked(dbConnect).mockRejectedValueOnce(failure);
+
+  const res = await update({ name: 'Ada' });
+
+  expect(res.status).toBe(500);
+  expect(await res.json()).toEqual({ error: 'Internal Server Error' });
+  expect(logged[1]).toHaveBeenCalledWith(expect.any(String), failure);
 });

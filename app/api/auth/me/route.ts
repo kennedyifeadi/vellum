@@ -29,7 +29,8 @@ export async function GET(req: NextRequest) {
     }
 
     return NextResponse.json({ user: shownUser(user) });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+  } catch (error) {
+    console.error('Error fetching the signed-in user:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
