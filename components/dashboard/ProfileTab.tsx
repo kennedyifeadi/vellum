@@ -130,7 +130,7 @@ export default function ProfileTab() {
               type="file" 
               ref={fileInputRef} 
               onChange={handleFileChange} 
-              accept="image/*" 
+              accept="image/png,image/jpeg,image/webp" 
               className="hidden" 
             />
             <button 
@@ -140,7 +140,7 @@ export default function ProfileTab() {
             >
               Change Avatar
             </button>
-            <p className="text-[11px] text-[#9ca3af] mt-1 uppercase tracking-wider font-bold">JPG, PNG or GIF. Max size of 2MB</p>
+            <p className="text-[11px] text-[#9ca3af] mt-1 uppercase tracking-wider font-bold">JPG, PNG or WebP. Max size of 2MB</p>
           </div>
         </div>
 

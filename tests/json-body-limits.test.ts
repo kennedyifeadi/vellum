@@ -40,6 +40,7 @@ const JSON_BODY_LIMIT_BYTES = 16 * KB;
 const AVATAR_IMAGE_LIMIT = 3 * MB;
 // Room for the rest of the object around an image at the limit.
 const AVATAR_BODY_LIMIT_BYTES = AVATAR_IMAGE_LIMIT + JSON_BODY_LIMIT_BYTES;
+const ONE_PIXEL_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
 interface JsonRoute {
   path: string;
@@ -69,7 +70,7 @@ const ROUTES: JsonRoute[] = [
   },
   {
     path: '/api/user/avatar', method: 'POST', handler: updateAvatar,
-    body: { base64Image: 'data:image/png;base64,iVBORw0KGgo=' }, okStatus: 200, limit: AVATAR_BODY_LIMIT_BYTES,
+    body: { base64Image: ONE_PIXEL_PNG }, okStatus: 200, limit: AVATAR_BODY_LIMIT_BYTES,
     invalidJsonMessage: 'Internal Server Error',
   },
   {
@@ -192,15 +193,18 @@ describe('POST /api/user/avatar', () => {
   const route = ROUTES.find((r) => r.path === '/api/user/avatar')!;
   const withImage = (length: number) => JSON.stringify({ base64Image: 'A'.repeat(length) });
 
-  it('reaches its own check with an image at the 3 MB image limit', async () => {
-    expect((await send(route, withImage(AVATAR_IMAGE_LIMIT))).status).toBe(200);
+  it('passes an image at the 3 MB image limit on to its image checks', async () => {
+    const res = await send(route, withImage(AVATAR_IMAGE_LIMIT));
+
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toBe('The avatar must be a PNG, JPEG or WebP image.');
   });
 
   it('answers an image just over that limit with its own message', async () => {
     const res = await send(route, withImage(AVATAR_IMAGE_LIMIT + 1));
 
     expect(res.status).toBe(400);
-    expect((await res.json()).error).toBe('Image is too large (max 2MB)');
+    expect((await res.json()).error).toBe('Image is too large (max 3 MB)');
   });
 });
 
