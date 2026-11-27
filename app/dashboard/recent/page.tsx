@@ -87,7 +87,7 @@ export default function RecentFilesPage() {
                   onClick={() => { setTypeFilter(type === 'All Tools' ? 'All Types' : type); setPage(1); }}
                   className={`h-8 px-3 rounded-full text-xs font-medium transition-all shrink-0 ${
                     isActive
-                      ? 'bg-[#6366f1] text-white'
+                      ? 'bg-brand-strong text-on-brand'
                       : 'bg-white text-[#4b5563] border border-[#eaedf3] hover:bg-[#f3f4f6]'
                   }`}
                 >
@@ -200,7 +200,7 @@ export default function RecentFilesPage() {
                     key={i}
                     onClick={() => setPage(i + 1)}
                     className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
-                      page === i + 1 ? 'bg-[#6366f1] text-white shadow-md shadow-[#6366f1]/20' : 'text-[#6b7280] hover:bg-[#f0f9ff] hover:text-[#6366f1]'
+                      page === i + 1 ? 'bg-brand-strong text-on-brand shadow-md shadow-[#6366f1]/20' : 'text-[#6b7280] hover:bg-[#f0f9ff] hover:text-[#6366f1]'
                     }`}
                   >
                     {i + 1}

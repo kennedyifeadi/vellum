@@ -1248,8 +1248,8 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
         } ${
           !isProcessDisabled
             ? layout === 'mobile'
-              ? 'bg-[#6366f1] text-white hover:bg-[#4f46e5]'
-              : 'bg-[#6366f1] text-white hover:bg-[#4f46e5] shadow-sm shadow-[#6366f1]/20'
+              ? 'bg-brand-strong text-on-brand hover:bg-brand-hover'
+              : 'bg-brand-strong text-on-brand hover:bg-brand-hover shadow-sm shadow-[#6366f1]/20'
             : 'bg-[#f3f4f6] text-[#9ca3af] cursor-not-allowed'
         }`}
       >

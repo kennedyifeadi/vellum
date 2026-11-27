@@ -390,7 +390,7 @@ describe.each(['mobile', 'desktop'] as const)('Split PDF page range at %s width'
   });
 });
 
-const ENABLED_COLOUR = 'bg-[#6366f1]';
+const ENABLED_COLOUR = 'bg-brand-strong';
 const DISABLED_COLOUR = 'bg-[#f3f4f6]';
 
 function expectLook(button: HTMLElement, expected: 'enabled' | 'disabled') {

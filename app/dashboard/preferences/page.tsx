@@ -61,7 +61,7 @@ export default function PreferencesPage() {
           </div>
 
           {/* Upgrade Card — hidden on mobile to save space */}
-          <div className="hidden md:block bg-[#6366f1] rounded-2xl p-5 text-white shadow-xl shadow-[#6366f1]/20 group relative overflow-hidden">
+          <div className="hidden md:block bg-brand-strong rounded-2xl p-5 text-on-brand shadow-xl shadow-[#6366f1]/20 group relative overflow-hidden">
             <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:bg-white/20 transition-all duration-500" />
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-3">

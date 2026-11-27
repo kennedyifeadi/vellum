@@ -61,7 +61,7 @@ export default function BillingTab() {
             </div>
             {!isPro ? (
               <button 
-                className="h-9 px-4 bg-[#6366f1] text-white text-[12px] font-bold rounded-lg hover:bg-[#4f46e5] transition-all flex items-center gap-2 shadow-sm shadow-[#6366f1]/20"
+                className="h-9 px-4 bg-brand-strong text-on-brand text-[12px] font-bold rounded-lg hover:bg-brand-hover transition-all flex items-center gap-2 shadow-sm shadow-[#6366f1]/20"
               >
                 Upgrade Plan
               </button>
@@ -140,7 +140,7 @@ export default function BillingTab() {
                     <span className="text-[13px] font-bold text-[#111827]">$12.00</span>
                     <button 
                       onClick={() => handleAction(`dl-${i}`)}
-                      className="w-8 h-8 rounded-lg bg-[#f8fafc] text-[#64748b] hover:bg-[#6366f1] hover:text-white transition-all flex items-center justify-center shadow-sm"
+                      className="w-8 h-8 rounded-lg bg-[#f8fafc] text-[#64748b] hover:bg-brand-strong hover:text-on-brand transition-all flex items-center justify-center shadow-sm"
                     >
                       {loading === `dl-${i}` ? (
                         <div className="w-3.5 h-3.5 border-2 border-currentColor border-t-transparent rounded-full animate-spin" />

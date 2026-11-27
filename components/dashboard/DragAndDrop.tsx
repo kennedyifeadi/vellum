@@ -56,7 +56,7 @@ export default function DragAndDrop() {
       <div className="flex gap-2 mt-2">
         <button 
           onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
-          className="h-8 px-4 bg-[#6366f1] text-white text-xs font-medium rounded-lg shadow-sm shadow-[#6366f1]/20 hover:bg-[#4f46e5] transition-colors"
+          className="h-8 px-4 bg-brand-strong text-on-brand text-xs font-medium rounded-lg shadow-sm shadow-[#6366f1]/20 hover:bg-brand-hover transition-colors"
         >
           + Upload File
         </button>

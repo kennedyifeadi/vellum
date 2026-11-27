@@ -204,7 +204,7 @@ export default function ProfileTab() {
           <button 
             type="submit"
             disabled={loading}
-            className="h-11 px-8 bg-[#6366f1] text-white text-[13px] font-bold rounded-xl hover:bg-[#4f46e5] disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-[#6366f1]/20"
+            className="h-11 px-8 bg-brand-strong text-on-brand text-[13px] font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-[#6366f1]/20"
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
