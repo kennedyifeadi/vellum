@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
-import Image from 'next/image';
+import VellumLockup from '@/components/shared/VellumLockup';
 import { useRef, useEffect } from 'react';
 
 // ─── Footer column data ───────────────────────────────────────────────────────
@@ -74,9 +74,8 @@ export default function Footer() {
           {/* Left — brand tagline */}
           <div className="xl:w-64 shrink-0">
             {/* Logo */}
-            <Link href="/" className="inline-flex items-center gap-2.5 mb-5">
-              <Image src="/vellum.png" alt="Vellum Logo" width={80} height={40} className="w-10 h-auto" />
-              <span className="font-semibold text-lg tracking-tight text-gray-900">Vellum</span>
+            <Link href="/" className="inline-flex items-center h-10 mb-5">
+              <VellumLockup fontSize={18} />
             </Link>
 
             <p className="text-sm text-gray-500 leading-relaxed">

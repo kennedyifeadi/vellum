@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import Image from 'next/image';
+import VellumLockup from '@/components/shared/VellumLockup';
 
 export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
@@ -78,10 +78,8 @@ export const AuthButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement>>
 };
 
 export const VellumLogo = () => (
-    <div className="flex items-center mb-6">
-        <div className="flex items-center justify-center">
-            <Image src="/vellum.png" alt="Vellum Logo" width={60} height={60} />
-        </div>
-        <span className="text-2xl font-bold text-[#1f2937]">Vellum</span>
+    <div className="flex items-center h-15 mb-6">
+        {/* At 24 px the mark is 25.2 px, under the regular cut's 32 px minimum. */}
+        <VellumLockup fontSize={24} cut="small" />
     </div>
 );
