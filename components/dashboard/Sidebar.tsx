@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import VellumLockup from "@/components/shared/VellumLockup";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Sidebar({
@@ -195,9 +196,8 @@ export default function Sidebar({
       <aside className="hidden md:flex w-64 bg-white rounded-2xl border border-[#eaedf3] shadow-[0_2px_12px_-3px_rgba(0,0,0,0.03)] flex-col justify-between p-5 shrink-0">
         {/* Top: logo + nav */}
         <div>
-          <div className="flex items-center mb-8 px-1">
-            <Image src="/vellum.png" alt="Vellum Logo" width={50} height={50} />
-            <span className="text-xl font-bold text-[#1f2937]">Vellum</span>
+          <div className="flex items-center h-12.5 mb-8 px-1">
+            <VellumLockup fontSize={20} />
           </div>
           <nav className="space-y-1">
             <p className="text-[11px] font-semibold text-[#9ca3af] uppercase tracking-wider mb-2 px-2">Menu</p>
@@ -274,16 +274,8 @@ export default function Sidebar({
               <div>
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8 px-1">
-                  <div className="flex items-center gap-2">
-                    <Image
-                      src="/vellum.png"
-                      alt="Vellum Logo"
-                      width={40}
-                      height={40}
-                    />
-                    <span className="text-xl font-bold text-[#1f2937]">
-                      Vellum
-                    </span>
+                  <div className="flex items-center h-10">
+                    <VellumLockup fontSize={20} />
                   </div>
                   <button
                     onClick={() => setMobileOpen(false)}
