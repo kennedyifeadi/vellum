@@ -41,11 +41,11 @@ export async function PATCH(req: NextRequest) {
       }
     });
 
-  } catch (error: any) {
+  } catch (error) {
     if (error instanceof ClientError) {
       return NextResponse.json({ error: error.message }, { status: error.status });
     }
     console.error('Profile Update Error:', error);
-    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }

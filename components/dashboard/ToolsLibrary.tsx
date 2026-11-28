@@ -86,7 +86,7 @@ export default function ToolsLibrary() {
             onClick={() => setActiveCategory(category)}
             className={`h-8 px-3 md:px-4 rounded-full text-xs font-medium transition-all shrink-0 ${
               activeCategory === category
-                ? 'bg-[#6366f1] text-white'
+                ? 'bg-brand-strong text-on-brand'
                 : 'bg-white text-[#4b5563] border border-[#eaedf3] hover:bg-[#f3f4f6]'
             }`}
           >

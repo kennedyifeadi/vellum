@@ -136,7 +136,7 @@ export default function HelpPage() {
             )}
             <button 
               type="submit"
-              className="h-10 px-6 bg-[#6366f1] text-white text-xs font-bold rounded-lg hover:bg-[#4f46e5] transition-all shadow-md shadow-indigo-500/10"
+              className="h-10 px-6 bg-brand-strong text-on-brand text-xs font-bold rounded-lg hover:bg-brand-hover transition-all shadow-md shadow-indigo-500/10"
             >
               Search
             </button>
@@ -301,7 +301,7 @@ export default function HelpPage() {
                 <button 
                   type="submit"
                   disabled={formLoading}
-                  className="w-full h-11 bg-[#6366f1] text-white text-xs font-bold rounded-xl hover:bg-[#4f46e5] disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#6366f1]/20"
+                  className="w-full h-11 bg-brand-strong text-on-brand text-xs font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#6366f1]/20"
                 >
                   {formLoading ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : null}
                   Send Message

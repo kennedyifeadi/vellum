@@ -70,7 +70,7 @@ export const AuthButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement>>
   return (
     <button
       {...props}
-      className="w-full h-12 bg-[#6366f1] text-white font-semibold rounded-xl transition-all duration-200 hover:bg-[#4f46e5] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#6366f1]/20"
+      className="w-full h-12 bg-brand-strong text-on-brand font-semibold rounded-xl transition-all duration-200 hover:bg-brand-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#6366f1]/20"
     >
       {children}
     </button>

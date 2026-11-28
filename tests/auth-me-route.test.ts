@@ -8,6 +8,7 @@ jest.mock('@/lib/db/mongoose', () => ({ __esModule: true, default: jest.fn().moc
 jest.mock('@/models/user', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
 
 import { getAuthUserId } from '@/lib/auth/jwt';
+import dbConnect from '@/lib/db/mongoose';
 import User from '@/models/user';
 import { GET } from '../app/api/auth/me/route';
 
@@ -72,5 +73,18 @@ describe('GET /api/auth/me', () => {
     (getAuthUserId as jest.Mock).mockResolvedValueOnce(null);
     expect((await me()).status).toBe(401);
     expect((await me()).status).toBe(404);
+  });
+
+  it('answers a database failure with a generic 500 and logs the error', async () => {
+    const failure = new Error('MongoServerSelectionError: connect ECONNREFUSED 10.0.0.5:27017');
+    jest.mocked(dbConnect).mockRejectedValueOnce(failure);
+    const logged = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    const res = await me();
+
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: 'Internal Server Error' });
+    expect(logged).toHaveBeenCalledWith(expect.any(String), failure);
+    logged.mockRestore();
   });
 });

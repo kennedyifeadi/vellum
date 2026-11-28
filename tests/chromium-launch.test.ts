@@ -13,6 +13,7 @@ jest.mock('puppeteer', () => ({
 }));
 
 import fs from 'fs';
+import http from 'http';
 import mammoth from 'mammoth';
 import net from 'net';
 import path from 'path';
@@ -41,6 +42,38 @@ function profileDir(): string {
 /** Resolves once `dir` is gone: the profile is removed in the background after the browser. */
 async function removed(dir: string): Promise<void> {
   while (fs.existsSync(dir)) await new Promise((resolve) => setTimeout(resolve, 20));
+}
+
+// Each egress proxy's server by the port it listens on. Whether a proxy has closed is asked of
+// its own server: once it frees its port, another listener may take the port and answer a probe.
+const proxyServers = new Map<number, http.Server>();
+const createServer = http.createServer.bind(http) as (...args: unknown[]) => http.Server;
+jest.spyOn(http, 'createServer').mockImplementation(((...args: unknown[]) => {
+  const server = createServer(...args);
+  server.once('listening', () => proxyServers.set((server.address() as net.AddressInfo).port, server));
+  return server;
+}) as typeof http.createServer);
+
+function isProxyListening(port: number): boolean {
+  const server = proxyServers.get(port);
+  if (!server) throw new Error(`no egress proxy was started on port ${port}`);
+  return server.listening;
+}
+
+/**
+ * Listens on `port`, as another process may once the proxy has freed it, until the test
+ * ends. Resolves null when something else already holds the port.
+ */
+function occupy(port: number): Promise<net.Server | null> {
+  return new Promise((resolve) => {
+    const other = net.createServer((socket) => socket.destroy());
+    other.once('error', () => resolve(null));
+    other.listen(port, '127.0.0.1', () => resolve(other));
+  });
+}
+
+function stopListening(server: net.Server | null): Promise<void> {
+  return new Promise((resolve) => (server ? server.close(() => resolve()) : resolve()));
 }
 
 function isListening(port: number): Promise<boolean> {
@@ -144,8 +177,13 @@ describe('launchBrowser', () => {
       const profile = profileDir();
 
       await closeBrowser(browser);
+      const other = await occupy(port);
 
-      expect(await isListening(port)).toBe(false);
+      try {
+        expect(isProxyListening(port)).toBe(false);
+      } finally {
+        await stopListening(other);
+      }
       await removed(profile);
     });
 
@@ -154,7 +192,7 @@ describe('launchBrowser', () => {
 
       await expect(launchBrowser(network)).rejects.toThrow('no chromium');
 
-      expect(await isListening(proxyPort())).toBe(false);
+      expect(isProxyListening(proxyPort())).toBe(false);
       await removed(profileDir());
     });
   });
@@ -193,7 +231,7 @@ describe('launchBrowser', () => {
 
     it('launches Chromium behind an egress proxy and closes it when the render fails', async () => {
       await expect(render()).rejects.toThrow('stop after launch');
-      expect(await isListening(proxyPort())).toBe(false);
+      expect(isProxyListening(proxyPort())).toBe(false);
     });
 
     it('launches Chromium sandboxed by default', async () => {

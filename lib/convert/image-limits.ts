@@ -21,7 +21,7 @@ export const MAX_IMAGE_PIXELS = IMAGE_TOOL_LIMITS.maxMegapixelsPerImage * PIXELS
 export const MAX_CONCURRENT_IMAGE_JOBS = 2;
 
 // Rounded up so that an image just over the cap never reads as being exactly at it.
-function formatMegapixels(pixels: number): string {
+export function formatMegapixels(pixels: number): string {
   return (Math.ceil((pixels / PIXELS_PER_MEGAPIXEL) * 10) / 10).toFixed(1);
 }
 

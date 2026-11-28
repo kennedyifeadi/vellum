@@ -5,10 +5,10 @@ import User from "@/models/user";
 import { ClientError } from "@/lib/convert/errors";
 import { JSON_BODY_LIMIT_BYTES, readJsonRequest } from "@/lib/http/read-upload";
 import { isRateLimited, tooManyRequests } from '@/lib/http/rate-limit';
+import { MAX_AVATAR_DATA_URL_LENGTH, storedAvatarDataUrl } from '@/lib/image/avatar';
 
-const MAX_IMAGE_LENGTH = 3 * 1024 * 1024;
 // The image and room for the rest of the object around it.
-const MAX_BODY_BYTES = MAX_IMAGE_LENGTH + JSON_BODY_LIMIT_BYTES;
+const MAX_BODY_BYTES = MAX_AVATAR_DATA_URL_LENGTH + JSON_BODY_LIMIT_BYTES;
 
 export async function POST(req: NextRequest) {
   if (isRateLimited(req.headers)) return tooManyRequests();
@@ -20,22 +20,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { base64Image } = (await readJsonRequest(req, 'Internal Server Error', MAX_BODY_BYTES)) as { base64Image?: string };
+    const { base64Image } = (await readJsonRequest(req, 'Internal Server Error', MAX_BODY_BYTES)) as { base64Image?: unknown };
     if (!base64Image) {
       return NextResponse.json({ error: 'No image provided' }, { status: 400 });
     }
-
-    // Optional: Size limit check (e.g., 2MB)
-    if (base64Image.length > MAX_IMAGE_LENGTH) {
-      return NextResponse.json({ error: 'Image is too large (max 2MB)' }, { status: 400 });
-    }
+    const avatar = await storedAvatarDataUrl(base64Image);
 
     const user = await User.findById(userId);
     if (!user) {
       return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    user.image = base64Image;
+    user.image = avatar;
     await user.save();
 
     return NextResponse.json({ 

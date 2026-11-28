@@ -257,7 +257,7 @@ export default function DocumentsPage() {
           <button
             onClick={e => { e.stopPropagation(); fileInputRef.current?.click(); }}
             disabled={uploading}
-            className="h-[72px] px-6 bg-[#6366f1] text-white text-xs font-semibold rounded-2xl hover:bg-[#4f46e5] disabled:opacity-60 transition-colors flex flex-col items-center justify-center gap-1.5 shadow-sm shadow-[#6366f1]/20 min-w-[130px]"
+            className="h-[72px] px-6 bg-brand-strong text-on-brand text-xs font-semibold rounded-2xl hover:bg-brand-hover disabled:opacity-60 transition-colors flex flex-col items-center justify-center gap-1.5 shadow-sm shadow-[#6366f1]/20 min-w-[130px]"
           >
             {uploading ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"/> : (
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
@@ -425,7 +425,7 @@ export default function DocumentsPage() {
                       <button
                         onClick={() => handleQuickConvert(doc)}
                         title="Quick Convert"
-                        className="flex-1 h-7 flex items-center justify-center gap-1 bg-[#6366f1] text-white text-[10px] font-semibold rounded-lg hover:bg-[#4f46e5] transition-colors"
+                        className="flex-1 h-7 flex items-center justify-center gap-1 bg-brand-strong text-on-brand text-[10px] font-semibold rounded-lg hover:bg-brand-hover transition-colors"
                       >
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         Convert
@@ -491,7 +491,7 @@ export default function DocumentsPage() {
                     <div className="text-xs text-[#6b7280]">{fmtBytes(doc.fileSize)}</div>
                     <div><span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${urgencyClass[expiry.urgency]}`}>{expiry.label}</span></div>
                     <div className="flex justify-end items-center gap-1" onClick={e => e.stopPropagation()}>
-                      <button onClick={() => handleQuickConvert(doc)} className="h-7 px-2 flex items-center gap-1 bg-[#6366f1] text-white text-[10px] font-semibold rounded-lg hover:bg-[#4f46e5] transition-colors">
+                      <button onClick={() => handleQuickConvert(doc)} className="h-7 px-2 flex items-center gap-1 bg-brand-strong text-on-brand text-[10px] font-semibold rounded-lg hover:bg-brand-hover transition-colors">
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         Convert
                       </button>
@@ -524,7 +524,7 @@ export default function DocumentsPage() {
       {/* Multi-select action bar */}
       {selected.size > 0 && (
         <div className="absolute bottom-4 left-4 right-4 pointer-events-none flex justify-center">
-          <div className="bg-[#6366f1] text-white rounded-2xl px-5 py-3 flex items-center gap-5 shadow-lg shadow-[#6366f1]/30 pointer-events-auto">
+          <div className="bg-brand-strong text-on-brand rounded-2xl px-5 py-3 flex items-center gap-5 shadow-lg shadow-[#6366f1]/30 pointer-events-auto">
             <span className="text-xs font-bold">{selected.size} item{selected.size !== 1 ? 's' : ''} selected</span>
             <div className="w-px h-4 bg-white/30"/>
             <button onClick={handleDeleteSelected} className="flex flex-col items-center gap-0.5 hover:opacity-80 transition-opacity">
