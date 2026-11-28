@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,10 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: process.env.NEXTAUTH_URL ? new URL(process.env.NEXTAUTH_URL) : undefined,
   title: "Vellum",
-  description: "PDF Converter",
+  description: SITE_DESCRIPTION,
   openGraph: {
     siteName: "Vellum",
-    images: [{ url: "/vellum.png", width: 1024, height: 1024, alt: "Vellum" }],
   },
 };
 
