@@ -3,9 +3,8 @@ import { ClientError } from '@/lib/convert/errors';
 import { formatMegapixels, MAX_IMAGE_PIXELS } from '@/lib/convert/image-limits';
 import { detectImageFormat, readImageHeader } from '@/lib/image/input';
 import { IMAGE_TOOL_LIMITS } from '@/lib/tool-limits';
+import { AVATAR_TOO_LARGE_MESSAGE, MAX_AVATAR_DATA_URL_LENGTH } from '@/lib/image/avatar-limits';
 
-/** The longest data URL an avatar may be sent as: about 2.25 MB of image. */
-export const MAX_AVATAR_DATA_URL_LENGTH = 3 * 1024 * 1024;
 export const AVATAR_SIZE = 256;
 
 const AVATAR_FORMATS = ['png', 'jpeg', 'webp'] as const;
@@ -14,13 +13,12 @@ type AvatarFormat = (typeof AVATAR_FORMATS)[number];
 const AVATAR_DATA_URL = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
 
 const NOT_AN_AVATAR_MESSAGE = 'The avatar must be a PNG, JPEG or WebP image.';
-const TOO_LARGE_MESSAGE = `Image is too large (max ${MAX_AVATAR_DATA_URL_LENGTH / (1024 * 1024)} MB)`;
 const MISMATCHED_TYPE_MESSAGE = 'The avatar image does not match the type it was sent as.';
 const DAMAGED_MESSAGE = 'The avatar image is damaged or incomplete and could not be read.';
 
 function decodeDataUrl(submitted: unknown): { declared: AvatarFormat; bytes: Buffer } {
   if (typeof submitted !== 'string') throw new ClientError(NOT_AN_AVATAR_MESSAGE);
-  if (submitted.length > MAX_AVATAR_DATA_URL_LENGTH) throw new ClientError(TOO_LARGE_MESSAGE);
+  if (submitted.length > MAX_AVATAR_DATA_URL_LENGTH) throw new ClientError(AVATAR_TOO_LARGE_MESSAGE);
 
   const match = AVATAR_DATA_URL.exec(submitted);
   if (!match) throw new ClientError(NOT_AN_AVATAR_MESSAGE);

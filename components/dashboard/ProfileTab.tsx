@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useDashboard } from '@/app/dashboard/layout';
 import Image from 'next/image';
+import { AVATAR_TOO_LARGE_MESSAGE, MAX_AVATAR_DATA_URL_LENGTH } from '@/lib/image/avatar-limits';
 
 export default function ProfileTab() {
   const { user, refreshData, showToast } = useDashboard();
@@ -32,8 +33,10 @@ export default function ProfileTab() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 2 * 1024 * 1024) {
-      showToast('Image too large (max 2MB)', 'error');
+    // The server's limit is on the data URL, which is larger than the file, so a file over
+    // it is refused without being read.
+    if (file.size > MAX_AVATAR_DATA_URL_LENGTH) {
+      showToast(AVATAR_TOO_LARGE_MESSAGE, 'error');
       return;
     }
 
@@ -41,6 +44,11 @@ export default function ProfileTab() {
     const reader = new FileReader();
     reader.onloadend = async () => {
       const base64String = reader.result as string;
+      if (base64String.length > MAX_AVATAR_DATA_URL_LENGTH) {
+        showToast(AVATAR_TOO_LARGE_MESSAGE, 'error');
+        setUploading(false);
+        return;
+      }
       try {
         const res = await fetch('/api/user/avatar', {
           method: 'POST',
@@ -53,6 +61,9 @@ export default function ProfileTab() {
           setAvatar(data.image);
           showToast('Avatar updated successfully', 'success');
           refreshData('all');
+        } else if (res.status === 400) {
+          const data = await res.json();
+          showToast(data.error || 'Failed to update avatar', 'error');
         } else {
           showToast('Failed to update avatar', 'error');
         }
@@ -140,7 +151,7 @@ export default function ProfileTab() {
             >
               Change Avatar
             </button>
-            <p className="text-[11px] text-[#9ca3af] mt-1 uppercase tracking-wider font-bold">JPG, PNG or WebP. Max size of 2MB</p>
+            <p className="text-[11px] text-[#9ca3af] mt-1 uppercase tracking-wider font-bold">JPG, PNG or WebP. Max size of 3MB</p>
           </div>
         </div>
 

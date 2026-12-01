@@ -5,7 +5,8 @@ import User from "@/models/user";
 import { ClientError } from "@/lib/convert/errors";
 import { JSON_BODY_LIMIT_BYTES, readJsonRequest } from "@/lib/http/read-upload";
 import { isRateLimited, tooManyRequests } from '@/lib/http/rate-limit';
-import { MAX_AVATAR_DATA_URL_LENGTH, storedAvatarDataUrl } from '@/lib/image/avatar';
+import { storedAvatarDataUrl } from '@/lib/image/avatar';
+import { MAX_AVATAR_DATA_URL_LENGTH } from '@/lib/image/avatar-limits';
 
 // The image and room for the rest of the object around it.
 const MAX_BODY_BYTES = MAX_AVATAR_DATA_URL_LENGTH + JSON_BODY_LIMIT_BYTES;
