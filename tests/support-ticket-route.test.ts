@@ -250,7 +250,16 @@ describe('validation', () => {
     await expectRefused(body);
   });
 
-  it.each(['subject', 'category', 'message', 'guestEmail'])('requires %s', async (field) => {
+  it.each([
+    ['not JSON', 'not-json{{{'],
+    ['a JSON array', '[]'],
+  ])('says a body that is %s must be a JSON object', async (_label, body) => {
+    const res = await submit(body);
+
+    expect((await res.json()).error).toBe('The request body must be a JSON object.');
+  });
+
+  it.each(['subject','category', 'message', 'guestEmail'])('requires %s', async (field) => {
     await expectRefused({ ...GUEST, [field]: undefined });
   });
 

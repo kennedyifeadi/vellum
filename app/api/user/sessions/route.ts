@@ -49,7 +49,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { sessionId, all } = await readJsonRequest(req, 'Failed to revoke sessions');
+    const { sessionId, all } = await readJsonRequest(req);
 
     if (all) {
       await endAllSessions(userId);

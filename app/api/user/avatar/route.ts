@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { base64Image } = (await readJsonRequest(req, 'Internal Server Error', MAX_BODY_BYTES)) as { base64Image?: unknown };
+    const { base64Image } = (await readJsonRequest(req, MAX_BODY_BYTES)) as { base64Image?: unknown };
     if (!base64Image) {
       return NextResponse.json({ error: 'No image provided' }, { status: 400 });
     }

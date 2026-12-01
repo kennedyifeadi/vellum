@@ -17,7 +17,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { name: submittedName, currentGoal } = await readJsonRequest(req, 'Internal Server Error');
+    const { name: submittedName, currentGoal } = await readJsonRequest(req);
     const name = optionalName(submittedName);
 
     const user = await User.findById(userId);

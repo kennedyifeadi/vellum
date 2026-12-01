@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     const userId = await getAuthUserId(req);
     if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { type, title, message, link } = (await readJsonRequest(req, 'Internal server error')) as Partial<NewNotification>;
+    const { type, title, message, link } = (await readJsonRequest(req)) as Partial<NewNotification>;
     if (!type || !title || !message) {
       return NextResponse.json({ error: 'type, title, and message are required' }, { status: 400 });
     }
