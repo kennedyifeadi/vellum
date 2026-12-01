@@ -3,11 +3,15 @@ import { ClientError } from '@/lib/convert/errors';
 import { formatMegapixels, MAX_IMAGE_PIXELS } from '@/lib/convert/image-limits';
 import { detectImageFormat, readImageHeader } from '@/lib/image/input';
 import { IMAGE_TOOL_LIMITS } from '@/lib/tool-limits';
-import { AVATAR_TOO_LARGE_MESSAGE, MAX_AVATAR_DATA_URL_LENGTH } from '@/lib/image/avatar-limits';
+import {
+  AVATAR_FORMATS,
+  AVATAR_TOO_LARGE_MESSAGE,
+  MAX_AVATAR_DATA_URL_LENGTH,
+  MAX_AVATAR_FILE_BYTES,
+} from '@/lib/image/avatar-limits';
 
 export const AVATAR_SIZE = 256;
 
-const AVATAR_FORMATS = ['png', 'jpeg', 'webp'] as const;
 type AvatarFormat = (typeof AVATAR_FORMATS)[number];
 
 const AVATAR_DATA_URL = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
@@ -22,7 +26,9 @@ function decodeDataUrl(submitted: unknown): { declared: AvatarFormat; bytes: Buf
 
   const match = AVATAR_DATA_URL.exec(submitted);
   if (!match) throw new ClientError(NOT_AN_AVATAR_MESSAGE);
-  return { declared: match[1] as AvatarFormat, bytes: Buffer.from(match[2], 'base64') };
+  const bytes = Buffer.from(match[2], 'base64');
+  if (bytes.length > MAX_AVATAR_FILE_BYTES) throw new ClientError(AVATAR_TOO_LARGE_MESSAGE);
+  return { declared: match[1] as AvatarFormat, bytes };
 }
 
 // Only bytes identified as one of the avatar formats reach sharp, which also opens SVG.

@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useDashboard } from '@/app/dashboard/layout';
 import Image from 'next/image';
-import { AVATAR_TOO_LARGE_MESSAGE, MAX_AVATAR_DATA_URL_LENGTH } from '@/lib/image/avatar-limits';
+import { AVATAR_TOO_LARGE_MESSAGE, MAX_AVATAR_FILE_BYTES } from '@/lib/image/avatar-limits';
 
 export default function ProfileTab() {
   const { user, refreshData, showToast } = useDashboard();
@@ -33,9 +33,7 @@ export default function ProfileTab() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // The server's limit is on the data URL, which is larger than the file, so a file over
-    // it is refused without being read.
-    if (file.size > MAX_AVATAR_DATA_URL_LENGTH) {
+    if (file.size > MAX_AVATAR_FILE_BYTES) {
       showToast(AVATAR_TOO_LARGE_MESSAGE, 'error');
       return;
     }
@@ -44,11 +42,6 @@ export default function ProfileTab() {
     const reader = new FileReader();
     reader.onloadend = async () => {
       const base64String = reader.result as string;
-      if (base64String.length > MAX_AVATAR_DATA_URL_LENGTH) {
-        showToast(AVATAR_TOO_LARGE_MESSAGE, 'error');
-        setUploading(false);
-        return;
-      }
       try {
         const res = await fetch('/api/user/avatar', {
           method: 'POST',

@@ -64,26 +64,19 @@ it('keeps the generic message when the request fails', async () => {
   await expectToast('Error uploading image');
 });
 
-// The server's 3 MB limit is on the data URL sent, "data:image/png;base64," and then four
-// characters for every three bytes: this many bytes is the most that fits.
-const LARGEST_SENDABLE_BYTES = 3 * Math.floor((3 * MB - 'data:image/png;base64,'.length) / 4);
-
-it.each([
-  ['a file over 3 MB', 3 * MB + 1],
-  ['an image whose data URL is just over 3 MB', LARGEST_SENDABLE_BYTES + 1],
-])("refuses %s with the server's wording, without sending it", async (_label, size) => {
+it("refuses a file one byte over 3 MB with the server's wording, without sending it", async () => {
   answerWith(200, { image: 'data:image/webp;base64,AAAA' });
 
-  chooseAvatar(avatarFile(size));
+  chooseAvatar(avatarFile(3 * MB + 1));
 
   await expectToast('Image is too large (max 3 MB)');
   expect(global.fetch).not.toHaveBeenCalled();
 });
 
-it('sends an image whose data URL is at the 3 MB limit', async () => {
+it('sends a file of exactly 3 MB', async () => {
   answerWith(200, { image: 'data:image/webp;base64,AAAA' });
 
-  chooseAvatar(avatarFile(LARGEST_SENDABLE_BYTES));
+  chooseAvatar(avatarFile(3 * MB));
 
   await waitFor(() => expect(global.fetch).toHaveBeenCalledWith('/api/user/avatar', expect.anything()), { timeout: 10_000 });
 });

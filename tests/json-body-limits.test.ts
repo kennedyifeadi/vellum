@@ -37,9 +37,10 @@ jest.setTimeout(60_000);
 
 const USER_ID = '6730a1b2c3d4e5f6a7b8c9d0';
 const JSON_BODY_LIMIT_BYTES = 16 * KB;
-const AVATAR_IMAGE_LIMIT = 3 * MB;
+// A 3 MB file as a data URL under the longest accepted prefix.
+const AVATAR_DATA_URL_LIMIT = 'data:image/jpeg;base64,'.length + (4 * 3 * MB) / 3;
 // Room for the rest of the object around an image at the limit.
-const AVATAR_BODY_LIMIT_BYTES = AVATAR_IMAGE_LIMIT + JSON_BODY_LIMIT_BYTES;
+const AVATAR_BODY_LIMIT_BYTES = AVATAR_DATA_URL_LIMIT + JSON_BODY_LIMIT_BYTES;
 const NOT_A_JSON_OBJECT_MESSAGE = 'The request body must be a JSON object.';
 const ONE_PIXEL_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
@@ -187,15 +188,15 @@ describe('POST /api/user/avatar', () => {
   const route = ROUTES.find((r) => r.path === '/api/user/avatar')!;
   const withImage = (length: number) => JSON.stringify({ base64Image: 'A'.repeat(length) });
 
-  it('passes an image at the 3 MB image limit on to its image checks', async () => {
-    const res = await send(route, withImage(AVATAR_IMAGE_LIMIT));
+  it('passes a data URL at the limit for a 3 MB file on to its image checks', async () => {
+    const res = await send(route, withImage(AVATAR_DATA_URL_LIMIT));
 
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe('The avatar must be a PNG, JPEG or WebP image.');
   });
 
-  it('answers an image just over that limit with its own message', async () => {
-    const res = await send(route, withImage(AVATAR_IMAGE_LIMIT + 1));
+  it('answers a data URL just over that limit with its own message', async () => {
+    const res = await send(route, withImage(AVATAR_DATA_URL_LIMIT + 1));
 
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe('Image is too large (max 3 MB)');
