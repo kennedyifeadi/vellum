@@ -18,6 +18,7 @@ import { WorkerJobError } from '@/lib/convert/worker-job';
 import { ImageToolBusyError } from '@/lib/image/image-jobs';
 import { bareFileStem } from '@/lib/paths';
 import { readMultipartForm } from '@/lib/http/read-upload';
+import { attachmentDisposition } from '@/lib/http/content-disposition';
 import { assertWithinRateLimit } from '@/lib/http/rate-limit';
 
 // The images are decoded in one of the image tools' slots, then assembled in one of the
@@ -59,20 +60,20 @@ async function convertUpload(req: NextRequest, { userId, plan }: Caller, job: Ca
   }
 
   const pdfBuffer = await job.inPools(['image', 'pdf-worker'], () => convertWithinPlan(imageBuffers, plan));
+  const fileName = `${bareFileStem(files[0].name, 'converted_images')}.pdf`;
 
   // Built before anything is recorded, so a response that cannot be built leaves no
   // history row behind.
   const response = new NextResponse(pdfBuffer as unknown as BodyInit, {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'attachment; filename="converted_images.pdf"',
+      'Content-Disposition': attachmentDisposition(fileName, 'converted_images.pdf'),
     },
   });
 
   if (userId) {
     try {
-      const recordedName = `${bareFileStem(files[0].name, 'converted_images')}.pdf`;
-      await saveConversionRecord(userId, 'Image to PDF', recordedName, Buffer.from(pdfBuffer));
+      await saveConversionRecord(userId, 'Image to PDF', fileName, Buffer.from(pdfBuffer));
     } catch (recordError) {
       console.error('Failed to record Image to PDF conversion:', recordError);
     }

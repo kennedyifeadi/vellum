@@ -420,11 +420,12 @@ describe('image-compress route error handling', () => {
       const res = await handleImageCompress(compressRequest());
       const body = Buffer.from(await res.arrayBuffer());
 
+      expect(res.headers.get('Content-Disposition')).toBe(`attachment; filename="images.zip"; filename*=UTF-8''images.zip`);
       expect(conversionCreate).toHaveBeenCalledTimes(1);
       const record = conversionCreate.mock.calls[0][0];
       expect(record).toMatchObject({
         toolUsed: 'Compress Image (Batch)',
-        fileName: 'compressed_images.zip',
+        fileName: 'images.zip',
         fileSize: image.length * 2,
         status: 'Completed',
         metadata: { pages: 2, processedSize: body.length },

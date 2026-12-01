@@ -118,7 +118,7 @@ describe('image-to-pdf route — conversion in a worker', () => {
 
     expect(res.status).toBe(200);
     expect(res.headers.get('Content-Type')).toBe('application/pdf');
-    expect(res.headers.get('Content-Disposition')).toBe('attachment; filename="converted_images.pdf"');
+    expect(res.headers.get('Content-Disposition')).toBe(`attachment; filename="picture.pdf"; filename*=UTF-8''picture.pdf`);
     const pages = await readPdfPageImages(Buffer.from(await res.arrayBuffer()));
     expect(pages.map(({ filter }) => filter)).toEqual(['FlateDecode', 'DCTDecode']);
     expect(pages[1].storedBytes.equals(jpeg)).toBe(true);

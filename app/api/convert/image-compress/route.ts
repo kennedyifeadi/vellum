@@ -69,9 +69,9 @@ async function compressBatch(images: AcceptedImage[], files: File[], level: Comp
 
   return {
     toolUsed: 'Compress Image (Batch)',
-    recordedName: 'compressed_images.zip',
+    recordedName: 'images.zip',
     recordedSize: files.reduce((total, file) => total + file.size, 0),
-    fileName: 'compressed_images.zip',
+    fileName: 'images.zip',
     contentType: 'application/zip',
     bytes: await zip.generateAsync({ type: 'nodebuffer' }),
   };

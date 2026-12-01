@@ -283,12 +283,12 @@ describe('jpg-to-png route error handling', () => {
       const res = await handleJpgToPng(jpgRequest());
       const body = Buffer.from(await res.arrayBuffer());
 
-      expect(res.headers.get('Content-Disposition')).toBe(`attachment; filename="converted_photo.png"; filename*=UTF-8''converted_photo.png`);
+      expect(res.headers.get('Content-Disposition')).toBe(`attachment; filename="photo.png"; filename*=UTF-8''photo.png`);
       expect(conversionCreate).toHaveBeenCalledTimes(1);
       const record = conversionCreate.mock.calls[0][0];
       expect(record).toMatchObject({
         toolUsed: 'JPEG to PNG',
-        fileName: 'converted_photo.png',
+        fileName: 'photo.png',
         fileSize: body.length,
         status: 'Completed',
         metadata: { pages: 1, processedSize: body.length },
@@ -306,11 +306,12 @@ describe('jpg-to-png route error handling', () => {
       const res = await handleJpgToPng(jpgRequest());
       const body = Buffer.from(await res.arrayBuffer());
 
+      expect(res.headers.get('Content-Disposition')).toBe(`attachment; filename="images.zip"; filename*=UTF-8''images.zip`);
       expect(conversionCreate).toHaveBeenCalledTimes(1);
       const record = conversionCreate.mock.calls[0][0];
       expect(record).toMatchObject({
         toolUsed: 'JPEG to PNG (Batch)',
-        fileName: 'converted_images.zip',
+        fileName: 'images.zip',
         fileSize: body.length,
         status: 'Completed',
         metadata: { pages: 2, processedSize: body.length },

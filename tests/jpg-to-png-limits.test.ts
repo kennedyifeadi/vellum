@@ -270,7 +270,7 @@ describe('jpg-to-png history for a signed-in user', () => {
     expect(mockStoragePut).toHaveBeenCalledTimes(1);
     expect(conversionCreate.mock.calls[0][0]).toMatchObject({
       toolUsed: 'JPEG to PNG',
-      fileName: 'converted_photo.png',
+      fileName: 'photo.png',
       fileSize: output.length,
       outputUrl: expect.stringMatching(/^\/api\/download\//),
     });
@@ -290,7 +290,7 @@ describe('jpg-to-png history for a signed-in user', () => {
     const record = conversionCreate.mock.calls[0][0];
     expect(record).toMatchObject({
       toolUsed: 'JPEG to PNG',
-      fileName: 'converted_photo.png',
+      fileName: 'photo.png',
       fileSize: output.length,
       status: 'Completed',
       metadata: { pages: 1, processedSize: output.length },
@@ -309,7 +309,7 @@ describe('jpg-to-png history for a signed-in user', () => {
 
     expect(res.status).toBe(200);
     expect(mockStoragePut).not.toHaveBeenCalled();
-    expect(conversionCreate.mock.calls[0][0]).toMatchObject({ toolUsed: 'JPEG to PNG (Batch)', fileName: 'converted_images.zip' });
+    expect(conversionCreate.mock.calls[0][0]).toMatchObject({ toolUsed: 'JPEG to PNG (Batch)', fileName: 'images.zip' });
   });
 
   it('stores nothing and records nothing when the response cannot be built', async () => {
