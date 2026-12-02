@@ -32,7 +32,7 @@ export async function PATCH(req: NextRequest) {
     const userId = await getAuthUserId(req);
     if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { toolId } = await readJsonRequest(req, 'Internal server error');
+    const { toolId } = await readJsonRequest(req);
     if (!toolId || typeof toolId !== 'string') {
       return NextResponse.json({ error: 'toolId is required' }, { status: 400 });
     }

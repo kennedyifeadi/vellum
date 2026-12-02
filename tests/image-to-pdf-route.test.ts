@@ -40,6 +40,7 @@ jest.mock('@/lib/image/to-pdf', () => ({
 import { POST as handleImageToPdf } from '../app/api/convert/image-to-pdf/route';
 import { convertImagesToPdf } from '@/lib/image/to-pdf';
 import { CONVERSION_LIMITS } from '@/lib/convert/image-to-pdf-limits';
+import { fileNameFromDisposition } from '@/lib/http/content-disposition';
 
 const convertImagesToPdfMock = convertImagesToPdf as jest.Mock;
 
@@ -189,6 +190,7 @@ describe('image-to-pdf history name', () => {
     expect(res.status).toBe(200);
     expect(saveConversionRecord).toHaveBeenCalledTimes(1);
     expect(saveConversionRecord.mock.calls[0][2]).toBe(recordedName);
+    expect(fileNameFromDisposition(res.headers.get('Content-Disposition'))).toBe(recordedName);
     // A name that is only an extension would be refused when the row is stored.
     expect(path.extname(recordedName)).toBe('.pdf');
   });

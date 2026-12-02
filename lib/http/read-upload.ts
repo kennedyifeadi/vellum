@@ -72,12 +72,17 @@ export async function readBoundedBody(
   return new Blob(chunks as BlobPart[]);
 }
 
-/** The JSON object in a body of up to `maxBytes`; any other body is refused with `invalidMessage`. */
+export const NOT_A_JSON_OBJECT_MESSAGE = 'The request body must be a JSON object.';
+
+/**
+ * The JSON object in a body of up to `maxBytes`; any other body is refused with
+ * `invalidMessage`, which says it must be a JSON object unless the route needs its own.
+ */
 export async function readJsonObject(
   req: Request,
   maxBytes: number,
   tooLarge: () => ClientError,
-  invalidMessage: string,
+  invalidMessage = NOT_A_JSON_OBJECT_MESSAGE,
 ): Promise<Record<string, unknown>> {
   const text = await (await readBoundedBody(req, maxBytes, tooLarge)).text();
 
@@ -100,12 +105,8 @@ export const REQUEST_TOO_LARGE_MESSAGE = 'The request is too large.';
 export const requestTooLarge = () => new ClientError(REQUEST_TOO_LARGE_MESSAGE, 413);
 
 /** The JSON object in a body of up to `maxBytes`, refused with a 413 past that. */
-export function readJsonRequest(
-  req: Request,
-  invalidMessage: string,
-  maxBytes = JSON_BODY_LIMIT_BYTES,
-): Promise<Record<string, unknown>> {
-  return readJsonObject(req, maxBytes, requestTooLarge, invalidMessage);
+export function readJsonRequest(req: Request, maxBytes = JSON_BODY_LIMIT_BYTES): Promise<Record<string, unknown>> {
+  return readJsonObject(req, maxBytes, requestTooLarge);
 }
 
 /**

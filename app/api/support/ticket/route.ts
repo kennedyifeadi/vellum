@@ -16,7 +16,6 @@ import { guestContact, ticketContent, type TicketContent } from '@/lib/support/t
 
 const MAX_BODY_BYTES = 16 * 1024;
 const BODY_TOO_LARGE_MESSAGE = 'Your message is too large. Please shorten it and try again.';
-const INVALID_BODY_MESSAGE = 'Invalid JSON body.';
 const UNDELIVERED_MESSAGE = 'Your message could not be delivered. Please try again later.';
 const NOT_JSON_MESSAGE = 'Please send the message as JSON.';
 const DAILY_LIMIT_MESSAGE = 'Too many messages have been sent today. Please try again tomorrow.';
@@ -107,7 +106,6 @@ export async function POST(req: NextRequest) {
       req,
       MAX_BODY_BYTES,
       () => new ClientError(BODY_TOO_LARGE_MESSAGE),
-      INVALID_BODY_MESSAGE,
     );
     const content = ticketContent(body);
 

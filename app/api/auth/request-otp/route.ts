@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 });
     }
 
-    const { email } = await readJsonRequest(req, 'Invalid JSON body.');
+    const { email } = await readJsonRequest(req);
     if (!email) {
       return NextResponse.json({ error: 'Email is required.' }, { status: 400 });
     }

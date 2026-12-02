@@ -44,7 +44,7 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const updateData = await readJsonRequest(req, 'Failed to update preferences');
+    const updateData = await readJsonRequest(req);
 
     // Map payload accurately to the schema structure
     const updatedUser = await User.findByIdAndUpdate(

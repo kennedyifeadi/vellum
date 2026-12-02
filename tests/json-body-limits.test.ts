@@ -37,9 +37,11 @@ jest.setTimeout(60_000);
 
 const USER_ID = '6730a1b2c3d4e5f6a7b8c9d0';
 const JSON_BODY_LIMIT_BYTES = 16 * KB;
-const AVATAR_IMAGE_LIMIT = 3 * MB;
+// A 3 MB file as a data URL under the longest accepted prefix.
+const AVATAR_DATA_URL_LIMIT = 'data:image/jpeg;base64,'.length + (4 * 3 * MB) / 3;
 // Room for the rest of the object around an image at the limit.
-const AVATAR_BODY_LIMIT_BYTES = AVATAR_IMAGE_LIMIT + JSON_BODY_LIMIT_BYTES;
+const AVATAR_BODY_LIMIT_BYTES = AVATAR_DATA_URL_LIMIT + JSON_BODY_LIMIT_BYTES;
+const NOT_A_JSON_OBJECT_MESSAGE = 'The request body must be a JSON object.';
 const ONE_PIXEL_PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
 interface JsonRoute {
@@ -49,54 +51,44 @@ interface JsonRoute {
   body: Record<string, unknown>;
   okStatus: number;
   limit: number;
-  invalidJsonMessage: string;
 }
 
 const ROUTES: JsonRoute[] = [
   {
     path: '/api/auth/complete-profile', method: 'POST', handler: completeProfile,
     body: { name: 'Ada Lovelace', role: 'Student' }, okStatus: 200, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Failed to complete profile',
   },
   {
     path: '/api/auth/request-otp', method: 'POST', handler: requestOtp,
     body: { email: 'user@example.com' }, okStatus: 200, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Invalid JSON body.',
   },
   {
     path: '/api/auth/verify-otp', method: 'POST', handler: verifyOtp,
     body: { email: 'user@example.com', code: '2345-6789' }, okStatus: 200, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Invalid JSON body.',
   },
   {
     path: '/api/user/avatar', method: 'POST', handler: updateAvatar,
     body: { base64Image: ONE_PIXEL_PNG }, okStatus: 200, limit: AVATAR_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Internal Server Error',
   },
   {
     path: '/api/user/notifications', method: 'POST', handler: addNotification,
     body: { type: 'info', title: 'Done', message: 'Your file is ready.' }, okStatus: 201, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Internal server error',
   },
   {
     path: '/api/user/preferences', method: 'PATCH', handler: updatePreferences,
     body: { theme: 'dark' }, okStatus: 200, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Failed to update preferences',
   },
   {
     path: '/api/user/profile', method: 'PATCH', handler: updateProfile,
     body: { name: 'Ada Lovelace' }, okStatus: 200, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Internal Server Error',
   },
   {
     path: '/api/user/sessions', method: 'DELETE', handler: revokeSessions,
     body: { sessionId: 'session-1' }, okStatus: 200, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Failed to revoke sessions',
   },
   {
     path: '/api/user/starred', method: 'PATCH', handler: toggleStarred,
     body: { toolId: 'merge-pdf' }, okStatus: 200, limit: JSON_BODY_LIMIT_BYTES,
-    invalidJsonMessage: 'Internal server error',
   },
 ];
 
@@ -181,11 +173,14 @@ describe.each(ROUTES.map((route) => [`${route.method} ${route.path}`, route] as 
     expect(bytesRead()).toBeLessThanOrEqual(route.limit + 64 * KB);
   });
 
-  it('keeps its message for a body that is not JSON', async () => {
-    const res = await send(route, 'not-json{{{');
+  it.each([
+    ['not JSON', 'not-json{{{'],
+    ['a JSON array', JSON.stringify([route.body])],
+  ])('answers a body that is %s with a 400 saying it must be a JSON object', async (_label, body) => {
+    const res = await send(route, body);
 
     expect(res.status).toBe(400);
-    expect((await res.json()).error).toBe(route.invalidJsonMessage);
+    expect((await res.json()).error).toBe(NOT_A_JSON_OBJECT_MESSAGE);
   });
 });
 
@@ -193,15 +188,15 @@ describe('POST /api/user/avatar', () => {
   const route = ROUTES.find((r) => r.path === '/api/user/avatar')!;
   const withImage = (length: number) => JSON.stringify({ base64Image: 'A'.repeat(length) });
 
-  it('passes an image at the 3 MB image limit on to its image checks', async () => {
-    const res = await send(route, withImage(AVATAR_IMAGE_LIMIT));
+  it('passes a data URL at the limit for a 3 MB file on to its image checks', async () => {
+    const res = await send(route, withImage(AVATAR_DATA_URL_LIMIT));
 
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe('The avatar must be a PNG, JPEG or WebP image.');
   });
 
-  it('answers an image just over that limit with its own message', async () => {
-    const res = await send(route, withImage(AVATAR_IMAGE_LIMIT + 1));
+  it('answers a data URL just over that limit with its own message', async () => {
+    const res = await send(route, withImage(AVATAR_DATA_URL_LIMIT + 1));
 
     expect(res.status).toBe(400);
     expect((await res.json()).error).toBe('Image is too large (max 3 MB)');

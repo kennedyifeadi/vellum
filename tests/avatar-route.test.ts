@@ -43,6 +43,27 @@ function upload(base64Image: unknown) {
   );
 }
 
+const MB = 1024 * 1024;
+const AVATAR_FILE_LIMIT = 3 * MB;
+
+// A JPEG of exactly `size` bytes: `jpeg` with comment segments after its start marker.
+function paddedJpeg(jpeg: Buffer, size: number): Buffer {
+  const MAX_SEGMENT = 4 + 65533;
+  const segments: Buffer[] = [];
+  let missing = size - jpeg.length;
+  while (missing > 0) {
+    // A segment is at least 4 bytes, so never leave fewer than that for the last one.
+    let length = Math.min(missing, MAX_SEGMENT);
+    if (missing - length > 0 && missing - length < 4) length -= 4;
+    const segment = Buffer.alloc(length);
+    segment.writeUInt16BE(0xfffe, 0);
+    segment.writeUInt16BE(length - 2, 2);
+    segments.push(segment);
+    missing -= length;
+  }
+  return Buffer.concat([jpeg.subarray(0, 2), ...segments, jpeg.subarray(2)]);
+}
+
 const dataUrl = (type: string, bytes: Buffer) => `data:${type};base64,${bytes.toString('base64')}`;
 
 function encode(image: Sharp, format: Format): Promise<Buffer> {
@@ -116,6 +137,28 @@ describe('POST /api/user/avatar', () => {
     const avatar = storedAvatar();
     expect(await colourAt(avatar, 250, 10)).toBe('red');
     expect(await colourAt(avatar, 10, 250)).toBe('blue');
+  });
+
+  describe('the 3 MB file limit', () => {
+    it('stores a JPEG of exactly 3 MB', async () => {
+      const jpeg = paddedJpeg(await photo('jpeg'), AVATAR_FILE_LIMIT);
+      expect(jpeg.length).toBe(AVATAR_FILE_LIMIT);
+
+      const res = await upload(dataUrl('image/jpeg', jpeg));
+
+      expect(res.status).toBe(200);
+      expect(stored.image).not.toBe(PREVIOUS_IMAGE);
+    });
+
+    it.each(['png', 'jpeg'] as const)('refuses a %s one byte over 3 MB with a 400', async (format) => {
+      const image = format === 'jpeg' ? paddedJpeg(await photo('jpeg'), AVATAR_FILE_LIMIT + 1) : Buffer.alloc(AVATAR_FILE_LIMIT + 1);
+
+      const res = await upload(dataUrl(`image/${format}`, image));
+
+      expect(res.status).toBe(400);
+      expect((await res.json()).error).toBe('Image is too large (max 3 MB)');
+      expect(stored.image).toBe(PREVIOUS_IMAGE);
+    });
   });
 
   describe('refusals', () => {

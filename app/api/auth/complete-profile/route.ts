@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     }
     const { userId, sessionId } = session;
 
-    const { name: submittedName, role, currentGoal } = await readJsonRequest(req, 'Failed to complete profile');
+    const { name: submittedName, role, currentGoal } = await readJsonRequest(req);
 
     if (!submittedName || !role) {
       return NextResponse.json({ error: 'Name and role are required' }, { status: 400 });

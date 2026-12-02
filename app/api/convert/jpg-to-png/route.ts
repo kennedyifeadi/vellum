@@ -31,7 +31,7 @@ interface ConvertedOutput {
 async function convertSingle(jpeg: AcceptedImage, file: File): Promise<ConvertedOutput> {
   return {
     toolUsed: 'JPEG to PNG',
-    fileName: `converted_${file.name.replace(/\.[^/.]+$/, "")}.png`,
+    fileName: `${file.name.replace(/\.[^/.]+$/, "")}.png`,
     contentType: 'image/png',
     bytes: await convertJpegToPng(jpeg),
   };
@@ -48,7 +48,7 @@ async function convertBatch(jpegs: AcceptedImage[], files: File[]): Promise<Conv
 
   return {
     toolUsed: 'JPEG to PNG (Batch)',
-    fileName: 'converted_images.zip',
+    fileName: 'images.zip',
     contentType: 'application/zip',
     bytes: await zip.generateAsync({ type: 'nodebuffer' }),
   };

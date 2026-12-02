@@ -70,7 +70,7 @@ describe('request-otp input validation (issue #27)', () => {
   it('returns 400 for a malformed JSON body instead of 500', async () => {
     const res = await requestOtp(rawRequest('/api/auth/request-otp', 'not-json{{{'));
     expect(res.status).toBe(400);
-    expect((await res.json()).error).toBe('Invalid JSON body.');
+    expect((await res.json()).error).toBe('The request body must be a JSON object.');
   });
 
   it('returns 400 when email is missing', async () => {
@@ -105,7 +105,7 @@ describe('verify-otp input validation (issue #27)', () => {
   it('returns 400 for a malformed JSON body instead of 500', async () => {
     const res = await verifyOtp(rawRequest('/api/auth/verify-otp', 'not-json{{{'));
     expect(res.status).toBe(400);
-    expect((await res.json()).error).toBe('Invalid JSON body.');
+    expect((await res.json()).error).toBe('The request body must be a JSON object.');
   });
 
   it('returns 400 when email or code is missing', async () => {

@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 });
     }
 
-    const { email, code: typedCode } = await readJsonRequest(req, 'Invalid JSON body.');
+    const { email, code: typedCode } = await readJsonRequest(req);
     const code = parseOtpCode(typedCode);
 
     if (!isValidEmail(email) || !code) {
