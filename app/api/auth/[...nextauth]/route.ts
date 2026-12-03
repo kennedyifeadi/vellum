@@ -2,6 +2,7 @@ import NextAuth, { AuthOptions } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 import GoogleProvider from "next-auth/providers/google";
 import { MongoDBAdapter } from "@next-auth/mongodb-adapter";
+import { ADAPTER_OPTIONS } from "@/lib/auth/nextauth-adapter";
 import { getMongoClient } from "@/lib/db/mongodb";
 import { buildSessionEntry, recordSession } from "@/lib/auth/session";
 import { ClientError } from "@/lib/convert/errors";
@@ -20,7 +21,7 @@ let cachedAdapter: { client: ReturnType<typeof getMongoClient>; adapter: Adapter
 function mongoAdapter(): Adapter {
   const client = getMongoClient();
   if (cachedAdapter?.client !== client) {
-    cachedAdapter = { client, adapter: MongoDBAdapter(client) as Adapter };
+    cachedAdapter = { client, adapter: MongoDBAdapter(client, ADAPTER_OPTIONS) as Adapter };
   }
   return cachedAdapter.adapter;
 }

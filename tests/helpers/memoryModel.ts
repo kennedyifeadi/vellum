@@ -159,6 +159,7 @@ export function createMemoryModel() {
     updateOne: async (filter: Row, update: Row) => apply(select(filter).slice(0, 1), update),
     updateMany: async (filter: Row, update: Row) => apply(select(filter), update),
     deleteOne: async (filter: Row) => remove(select(filter).slice(0, 1)),
+    deleteMany: async (filter: Row) => remove(select(filter)),
     countDocuments: (filter?: Row) => query(() => select(filter).length),
     async aggregate([{ $match }]: [{ $match: Row }]) {
       const found = select($match);

@@ -1,4 +1,6 @@
+import SupportTicket from '@/models/supportTicket';
 import User from '@/models/user';
+import { deleteSignInRowsOf } from '@/lib/auth/nextauth-adapter';
 import { forgetSessions } from '@/lib/auth/session';
 import { getStorage, type StorageDriver } from '@/lib/storage';
 import { deleteExpiredFiles, expireFilesOf, STORED_FILE_KINDS } from '@/lib/stored-files';
@@ -14,6 +16,13 @@ async function expireEverything(userId: string): Promise<void> {
   await discardVideoJobsOf(userId);
 }
 
+// Rows with no files, which no sweep would retry: they go before the account, so a failure
+// leaves it there to delete again.
+async function deleteRowsOf(userId: string): Promise<void> {
+  await SupportTicket.deleteMany({ userId });
+  await deleteSignInRowsOf(userId);
+}
+
 async function deleteEverything(userId: string, storage: StorageDriver): Promise<boolean> {
   let allDeleted = true;
   for (const kind of STORED_FILE_KINDS) {
@@ -23,15 +32,16 @@ async function deleteEverything(userId: string, storage: StorageDriver): Promise
 }
 
 /**
- * Deletes the account with its conversions, documents and video jobs. Everything is expired
- * before the account goes, so a failure from then on leaves only records the sweeps retry,
- * and again afterwards for what was written meanwhile. A write later than that finds no
- * account and removes itself.
+ * Deletes the account with its conversions, documents, video jobs, support tickets and
+ * sign-in links. Its files are expired before the account goes, so a failure from then on
+ * leaves only records the sweeps retry, and again afterwards for what was written meanwhile.
+ * A file written later than that finds no account and removes itself.
  */
 export async function deleteAccount(userId: string): Promise<DeletedAccount> {
   // Resolved first, so without storage nothing is changed.
   const storage = getStorage();
   await expireEverything(userId);
+  await deleteRowsOf(userId);
   await User.findByIdAndDelete(userId);
   forgetSessions(userId);
 
