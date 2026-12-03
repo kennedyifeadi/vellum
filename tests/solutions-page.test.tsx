@@ -351,6 +351,17 @@ describe('the tool rows', () => {
   });
 });
 
+describe('the tool sheet on Solutions', () => {
+  it('casts no shadow, like the rest of the page', async () => {
+    renderSolutions();
+    await sessionChecked();
+
+    fireEvent.click(screen.getByRole('link', { name: 'Open Merge PDF' }));
+
+    expect(sheet()!.className).not.toMatch(/shadow/);
+  });
+});
+
 describe('the closing call to action', () => {
   it('points to pricing', async () => {
     renderSolutions();

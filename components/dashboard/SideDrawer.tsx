@@ -1298,7 +1298,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                 height: sheetSize === 'full' ? '100dvh' : '55dvh',
                 translate: sheetDragOffset === null ? undefined : `0 ${sheetDragOffset > 0 ? sheetDragOffset : sheetDragOffset * 0.15}px`,
               }}
-              className={`fixed bottom-0 left-0 right-0 mx-auto md:max-w-3xl bg-white ${presentation === 'sheet' ? 'z-60' : 'z-50'} shadow-[0_-8px_30px_rgba(0,0,0,0.12)] flex flex-col rounded-t-3xl border-t border-x border-[#eaedf3] focus:outline-none ${
+              className={`fixed bottom-0 left-0 right-0 mx-auto md:max-w-3xl bg-white ${presentation === 'sheet' ? 'z-60' : 'z-50 shadow-[0_-8px_30px_rgba(0,0,0,0.12)]'} flex flex-col rounded-t-3xl border-t border-x border-[#eaedf3] focus:outline-none ${
                 sheetDragOffset === null ? 'transition-[height] duration-300' : ''
               }`}
             >
