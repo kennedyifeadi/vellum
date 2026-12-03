@@ -37,6 +37,12 @@ class FakeIntersectionObserver {
 
 const SCREEN_HEIGHT = 800;
 
+/** Turns or resizes the screen across the 900px breakpoint. */
+function setNarrow(value: boolean) {
+  narrow = value;
+  act(() => widthListeners.forEach((listener) => listener()));
+}
+
 /** What every observer watching the clip would report as it scrolls to this point. */
 function scrollTo(video: HTMLVideoElement, { ratio, isIntersecting = ratio > 0, coversScreen = 0 }: Report) {
   const entry = {
@@ -51,7 +57,11 @@ function scrollTo(video: HTMLVideoElement, { ratio, isIntersecting = ratio > 0, 
   }
 }
 
+const PHONE_QUERY = '(max-width: 899.98px)';
+
 let reducedMotion: boolean;
+let narrow: boolean;
+let widthListeners: Set<() => void>;
 let play: jest.SpyInstance;
 let pause: jest.SpyInstance;
 let load: jest.SpyInstance;
@@ -75,11 +85,17 @@ beforeEach(() => {
   FakeIntersectionObserver.all = [];
   globalThis.IntersectionObserver = FakeIntersectionObserver as unknown as typeof IntersectionObserver;
   reducedMotion = false;
+  narrow = false;
+  widthListeners = new Set();
   window.matchMedia = jest.fn((query: string) => ({
-    matches: query === '(prefers-reduced-motion: reduce)' && reducedMotion,
+    matches: (query === '(prefers-reduced-motion: reduce)' && reducedMotion) || (query === PHONE_QUERY && narrow),
     media: query,
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
+    addEventListener: (_type: string, listener: () => void) => {
+      if (query === PHONE_QUERY) widthListeners.add(listener);
+    },
+    removeEventListener: (_type: string, listener: () => void) => {
+      widthListeners.delete(listener);
+    },
   })) as unknown as typeof window.matchMedia;
   play = jest.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(() => Promise.resolve());
   pause = jest.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
@@ -125,7 +141,7 @@ describe('a tool clip', () => {
     expect(play).not.toHaveBeenCalled();
   });
 
-  it('plays from the start once half of it is on screen', () => {
+  it('plays from the start, at normal speed, once half of it is on screen', () => {
     const video = renderClip();
     video.currentTime = 4;
 
@@ -133,6 +149,8 @@ describe('a tool clip', () => {
 
     expect(play).toHaveBeenCalledTimes(1);
     expect(video.currentTime).toBe(0);
+    expect(video.playbackRate).toBe(1);
+    expect(video.defaultPlaybackRate).toBe(1);
   });
 
   it('plays when it fills half the screen, even if it is too tall for half of it to show', () => {
@@ -178,6 +196,91 @@ describe('a tool clip', () => {
     scrollTo(video, { ratio: 0, isIntersecting: false });
 
     expect(pause).not.toHaveBeenCalled();
+  });
+
+  it('watches for every share it can start at', () => {
+    renderClip();
+    const player = FakeIntersectionObserver.all.find((o) => !o.options.rootMargin);
+
+    expect(player?.options.threshold).toEqual(expect.arrayContaining([0, 0.1, 0.5]));
+  });
+
+  describe('on a phone (narrower than 900px)', () => {
+    beforeEach(() => {
+      narrow = true;
+    });
+
+    it('does not play while less than a tenth of it is on screen', () => {
+      const video = renderClip();
+
+      scrollTo(video, { ratio: 0.05 });
+
+      expect(play).not.toHaveBeenCalled();
+    });
+
+    it('plays from the start, 1.2 times as fast, once a tenth of it is on screen', () => {
+      const video = renderClip();
+      video.currentTime = 4;
+
+      scrollTo(video, { ratio: 0.1 });
+
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(video.currentTime).toBe(0);
+      expect(video.playbackRate).toBe(1.2);
+      expect(video.defaultPlaybackRate).toBe(1.2);
+    });
+
+    it('never pauses while any of it is on screen, and pauses and rewinds once it is gone', () => {
+      const video = renderClip();
+      scrollTo(video, { ratio: 0.1 });
+      video.currentTime = 3;
+
+      scrollTo(video, { ratio: 0.05 });
+      scrollTo(video, { ratio: 0.8 });
+      scrollTo(video, { ratio: 0.01 });
+
+      expect(pause).not.toHaveBeenCalled();
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(video.currentTime).toBe(3);
+
+      scrollTo(video, { ratio: 0, isIntersecting: false });
+
+      expect(pause).toHaveBeenCalledTimes(1);
+      expect(video.currentTime).toBe(0);
+    });
+
+    it('plays at normal speed from half shown once the screen is wider again', () => {
+      const video = renderClip();
+      setNarrow(false);
+
+      scrollTo(video, { ratio: 0.3 });
+      expect(play).not.toHaveBeenCalled();
+
+      scrollTo(video, { ratio: 0.5 });
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(video.playbackRate).toBe(1);
+    });
+
+    it('never plays with reduced motion, and keeps the poster', () => {
+      reducedMotion = true;
+      const video = renderClip();
+
+      scrollTo(video, { ratio: 1 });
+
+      expect(play).not.toHaveBeenCalled();
+      expect(load).not.toHaveBeenCalled();
+      expect(video.getAttribute('poster')).toBe('/solutions/merge-pdf.jpg');
+    });
+  });
+
+  it('starts at a tenth, faster, once the screen narrows to a phone', () => {
+    const video = renderClip();
+    setNarrow(true);
+
+    scrollTo(video, { ratio: 0.1 });
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(video.playbackRate).toBe(1.2);
   });
 
   describe('with reduced motion', () => {

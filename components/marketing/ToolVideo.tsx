@@ -3,14 +3,22 @@
 import { useEffect, useRef } from 'react';
 import type { ToolId } from '@/lib/tool-limits';
 import { toolVideo } from '@/lib/solutions-pages';
+import { useMediaQuery } from '@/components/shared/useMediaQuery';
 import { usePrefersReducedMotion } from '@/components/shared/usePrefersReducedMotion';
 
 // Loading starts this far before the clip reaches the screen, so it is ready when it plays.
 const PRELOAD_MARGIN = '800px 0px';
 // How much of the clip is on screen before it plays: this share of it, or of the screen.
 const PLAY_SHARE = 0.5;
+// Below the rows' 900px breakpoint a clip is small next to the screen, so it gets less scroll to
+// finish in: it starts sooner and plays faster (6s becomes 5s).
+const PHONE_QUERY = '(max-width: 899.98px)';
+const PHONE_PLAY_SHARE = 0.1;
+const PHONE_PLAYBACK_RATE = 1.2;
 
-function playFromStart(video: HTMLVideoElement) {
+function playFromStart(video: HTMLVideoElement, rate: number) {
+  video.defaultPlaybackRate = rate;
+  video.playbackRate = rate;
   video.currentTime = 0;
   video.play().catch((error: unknown) => {
     // Pausing a clip that left the screen interrupts play() (AbortError), and a browser that
@@ -20,20 +28,28 @@ function playFromStart(video: HTMLVideoElement) {
   });
 }
 
-function isHalfShown(entry: IntersectionObserverEntry) {
+function isShown(entry: IntersectionObserverEntry, share: number) {
   const screen = entry.rootBounds;
-  return entry.intersectionRatio >= PLAY_SHARE || (screen !== null && entry.intersectionRect.height >= screen.height * PLAY_SHARE);
+  return entry.intersectionRatio >= share || (screen !== null && entry.intersectionRect.height >= screen.height * share);
 }
 
 /**
- * A tool's clip. It plays once, from the start, when half of it is on screen, and holds its last
- * frame; only once it is entirely off screen is it rewound, to play again when it comes back.
+ * A tool's clip. It plays once, from the start, when half of it is on screen (a tenth, faster, on
+ * phones), and holds its last frame; only once it is entirely off screen is it rewound, to play
+ * again when it comes back.
  * With reduced motion it never plays and shows its poster, the finished last frame.
  */
 export default function ToolVideo({ toolId }: { toolId: ToolId }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const isPhone = useMediaQuery(PHONE_QUERY, false);
+  // Read when a clip starts, so turning the phone neither rebuilds the observers nor restarts a clip.
+  const isPhoneRef = useRef(isPhone);
   const { src, poster } = toolVideo(toolId);
+
+  useEffect(() => {
+    isPhoneRef.current = isPhone;
+  }, [isPhone]);
 
   useEffect(() => {
     const video = ref.current;
@@ -68,17 +84,18 @@ export default function ToolVideo({ toolId }: { toolId: ToolId }) {
     const player = new IntersectionObserver(
       (entries) => {
         const entry = entries[entries.length - 1];
-        if (!started && entry.isIntersecting && isHalfShown(entry)) {
+        const phone = isPhoneRef.current;
+        if (!started && entry.isIntersecting && isShown(entry, phone ? PHONE_PLAY_SHARE : PLAY_SHARE)) {
           started = true;
           load();
-          playFromStart(video);
+          playFromStart(video, phone ? PHONE_PLAYBACK_RATE : 1);
         } else if (started && !entry.isIntersecting) {
           started = false;
           video.pause();
           video.currentTime = 0;
         }
       },
-      { threshold: [0, 0.25, PLAY_SHARE] },
+      { threshold: [0, PHONE_PLAY_SHARE, 0.25, PLAY_SHARE] },
     );
     preloader.observe(video);
     player.observe(video);
