@@ -1,9 +1,11 @@
 import { EventEmitter } from 'events';
+import { ObjectId } from 'mongodb';
 import { NextRequest } from 'next/server';
 import type { StorageDriver } from '@/lib/storage/types';
 import { newVideoJobId, type VideoJob } from '@/lib/video/video-job-store';
 import type { EncodedVideo, VideoJobWorker } from '@/lib/video/video-job-worker';
 import type { MemoryModel } from './helpers/memoryModel';
+import { createMemoryMongoClient, type MemoryMongoClient } from './helpers/memoryMongoClient';
 import { createMemoryVideoJobStore } from './helpers/memoryVideoJobStore';
 import { STORAGE_DRIVERS, type DriverUnderTest } from './helpers/storageDrivers';
 import { newJob } from './helpers/videoJobStoreContract';
@@ -18,6 +20,8 @@ const OTHER_USERS_FILES = ['docs/their-doc.pdf', 'theirs.pdf'];
 
 let mockStorage: StorageDriver | Error;
 let mockStore: ReturnType<typeof createMemoryVideoJobStore>;
+let mockAdapterDatabase: MemoryMongoClient;
+const mockConnectAdapterDatabase = jest.fn();
 const mockDeleteCookie = jest.fn();
 
 jest.mock('@aws-sdk/client-s3', () => jest.requireActual('./helpers/fakeS3').fakeS3Module());
@@ -31,6 +35,7 @@ jest.mock('@/lib/storage', () => ({
   },
   LocalDiskStorage: class {},
 }));
+jest.mock('@/lib/db/mongodb', () => ({ getMongoClient: () => mockConnectAdapterDatabase() }));
 jest.mock('@/lib/notifications', () => ({ pushNotification: jest.fn().mockResolvedValue({}) }));
 jest.mock('@/lib/video/video-job-store', () => ({
   ...jest.requireActual('@/lib/video/video-job-store'),
@@ -39,10 +44,12 @@ jest.mock('@/lib/video/video-job-store', () => ({
 jest.mock('@/models/user', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
 jest.mock('@/models/conversion', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
 jest.mock('@/models/userDocument', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
+jest.mock('@/models/supportTicket', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
 
 import User from '@/models/user';
 import Conversion from '@/models/conversion';
 import UserDocument from '@/models/userDocument';
+import SupportTicket from '@/models/supportTicket';
 import { startVideoJobWorker } from '@/lib/video/video-job-service';
 import { GET as jobStatus } from '../app/api/convert/video-compress/jobs/[id]/route';
 import { DELETE as deleteAccount } from '../app/api/user/delete/route';
@@ -50,6 +57,7 @@ import { DELETE as deleteAccount } from '../app/api/user/delete/route';
 const users = User as unknown as MemoryModel;
 const conversions = Conversion as unknown as MemoryModel;
 const documents = UserDocument as unknown as MemoryModel;
+const tickets = SupportTicket as unknown as MemoryModel;
 
 jest.setTimeout(30_000);
 
@@ -62,6 +70,9 @@ function deferred<Value = void>() {
 const request = (method = 'DELETE') => new NextRequest('http://localhost:3000/api/user/delete', { method });
 const ownedBy = (model: MemoryModel, userId: string) => model.all().filter((row) => row.userId === userId);
 const jobsOf = (ownerId: string): VideoJob[] => mockStore.all().filter((job) => job.ownerId === ownerId);
+const ticketIds = () => tickets.all().map((ticket) => ticket.ticketId).sort();
+const adapterOwners = (collection: string) =>
+  mockAdapterDatabase.rows(collection).all().map((row) => String(row.userId)).sort();
 
 describe.each(STORAGE_DRIVERS)('DELETE /api/user/delete on %s', (_name, createDriver) => {
   let driver: DriverUnderTest;
@@ -73,7 +84,9 @@ describe.each(STORAGE_DRIVERS)('DELETE /api/user/delete on %s', (_name, createDr
     mockStore = createMemoryVideoJobStore();
     worker = null;
     mockDeleteCookie.mockClear();
-    for (const model of [users, conversions, documents]) model.reset();
+    for (const model of [users, conversions, documents, tickets]) model.reset();
+    mockAdapterDatabase = createMemoryMongoClient();
+    mockConnectAdapterDatabase.mockImplementation(async () => mockAdapterDatabase.client);
     jest.spyOn(console, 'error').mockImplementation(() => {});
 
     users.seed({ _id: USER, plan: 'Basic' });
@@ -87,6 +100,19 @@ describe.each(STORAGE_DRIVERS)('DELETE /api/user/delete on %s', (_name, createDr
     for (const key of ['mine.pdf', 'theirs.pdf', 'docs/my-doc.pdf', 'docs/their-doc.pdf']) {
       await driver.storage.put(key, Buffer.from(key));
     }
+    tickets.seed({ userId: USER, ticketId: 'VEL-MINE' });
+    tickets.seed({ userId: USER, ticketId: 'VEL-MINE-TOO' });
+    tickets.seed({ userId: OTHER_USER, ticketId: 'VEL-THEIRS' });
+    tickets.seed({ guestName: 'Guest', guestEmail: 'guest@example.com', ticketId: 'VEL-GUEST' });
+    // As NextAuth's adapter stores them: userId is an ObjectId. An account from before Microsoft
+    // sign-in was removed can still have a Microsoft link beside its Google one.
+    const accounts = mockAdapterDatabase.rows('accounts');
+    accounts.seed({ _id: new ObjectId(), userId: new ObjectId(USER), provider: 'google', providerAccountId: 'g-mine' });
+    accounts.seed({ _id: new ObjectId(), userId: new ObjectId(USER), provider: 'azure-ad', providerAccountId: 'm-mine' });
+    accounts.seed({ _id: new ObjectId(), userId: new ObjectId(OTHER_USER), provider: 'google', providerAccountId: 'g-theirs' });
+    const sessions = mockAdapterDatabase.rows('sessions');
+    sessions.seed({ _id: new ObjectId(), userId: new ObjectId(USER), sessionToken: 'mine' });
+    sessions.seed({ _id: new ObjectId(), userId: new ObjectId(OTHER_USER), sessionToken: 'theirs' });
   });
 
   afterEach(() => {
@@ -184,6 +210,36 @@ describe.each(STORAGE_DRIVERS)('DELETE /api/user/delete on %s', (_name, createDr
     expect(driver.keys()).toEqual(OTHER_USERS_FILES);
     expect(ownedBy(conversions, OTHER_USER)).toHaveLength(1);
     expect(ownedBy(documents, OTHER_USER)).toHaveLength(1);
+  });
+
+  it("removes the user's support tickets, and leaves other users' and guests' alone", async () => {
+    expect((await deleteAccount(request())).status).toBe(200);
+
+    expect(ticketIds()).toEqual(['VEL-GUEST', 'VEL-THEIRS']);
+  });
+
+  it("removes the user's sign-in links and sign-in sessions, and leaves other users' alone", async () => {
+    expect((await deleteAccount(request())).status).toBe(200);
+
+    expect(adapterOwners('accounts')).toEqual([OTHER_USER]);
+    expect(adapterOwners('sessions')).toEqual([OTHER_USER]);
+  });
+
+  it.each([
+    ['its support tickets', () => jest.spyOn(tickets, 'deleteMany').mockRejectedValue(new Error('connection lost'))],
+    ['its sign-in sessions', () => jest.spyOn(mockAdapterDatabase.rows('sessions'), 'deleteMany').mockRejectedValue(new Error('connection lost'))],
+    ['its sign-in links', () => jest.spyOn(mockAdapterDatabase.rows('accounts'), 'deleteMany').mockRejectedValue(new Error('connection lost'))],
+    ['anything in the sign-in database', () => mockConnectAdapterDatabase.mockRejectedValue(new Error('connection refused'))],
+  ])('keeps the account, signed in and able to sign in again, and fails when %s cannot be deleted', async (_what, fail) => {
+    fail();
+
+    const res = await deleteAccount(request());
+
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: 'Failed to delete account' });
+    expect(users.all().map((user) => user._id).sort()).toEqual([USER, OTHER_USER]);
+    expect(mockDeleteCookie).not.toHaveBeenCalled();
+    expect(adapterOwners('accounts')).toEqual([USER, USER, OTHER_USER].sort());
   });
 
   it('deletes rows that had expired but were not swept yet', async () => {

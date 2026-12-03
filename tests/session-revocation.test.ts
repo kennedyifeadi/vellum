@@ -15,6 +15,9 @@ jest.mock('@/lib/db/mongoose', () => ({ __esModule: true, default: jest.fn().moc
 jest.mock('next/headers', () => ({ cookies: jest.fn() }));
 jest.mock('@/lib/auth/verifyOtp', () => ({ verifyOtp: jest.fn(async () => 'device-id') }));
 jest.mock('@/lib/storage', () => ({ getStorage: () => ({}), LocalDiskStorage: class {} }));
+jest.mock('@/lib/db/mongodb', () => ({
+  getMongoClient: async () => jest.requireActual('./helpers/memoryMongoClient').createMemoryMongoClient().client,
+}));
 
 // jose ships ESM-only, which ts-jest's CommonJS transform can't load, so the email token is
 // signed by a stand-in. Google's token is encrypted for real by next-auth's own copy of jose.
@@ -46,6 +49,7 @@ jest.mock('@/models/user', () => {
 });
 jest.mock('@/models/conversion', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
 jest.mock('@/models/userDocument', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
+jest.mock('@/models/supportTicket', () => jest.requireActual('./helpers/memoryModel').memoryModelModule());
 jest.mock('@/lib/video/video-job-store', () => ({
   ...jest.requireActual('@/lib/video/video-job-store'),
   createMongoVideoJobStore: () => jest.requireActual('./helpers/memoryVideoJobStore').createMemoryVideoJobStore(),

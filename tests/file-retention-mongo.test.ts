@@ -4,12 +4,15 @@ import path from 'path';
 import mongoose from 'mongoose';
 import { NextRequest } from 'next/server';
 import { LocalDiskStorage } from '@/lib/storage/local';
+import { createTestMongoClient } from './helpers/testMongoClient';
 
 // The index change and the flows around it on a real MongoDB, with a database that has the
 // indexes from before #158. It runs only with VELLUM_TEST_MONGODB_URI set, like
 // video-job-store-mongo.test.ts, and uses databases of its own, dropped afterwards.
 
 const uri = process.env.VELLUM_TEST_MONGODB_URI;
+const dbName = `vellum_retention_test_${process.pid}_${Date.now()}`;
+const mockAdapterClient = createTestMongoClient(uri ?? '', dbName);
 
 let mockStorage: LocalDiskStorage;
 
@@ -17,6 +20,7 @@ jest.mock('@/lib/db/mongoose', () => ({ __esModule: true, default: jest.fn().moc
 jest.mock('@/lib/auth/jwt', () => ({ getAuthUserId: jest.fn(() => Promise.resolve('507f1f77bcf86cd799439011')) }));
 jest.mock('next/headers', () => ({ cookies: async () => ({ delete: () => undefined }) }));
 jest.mock('@/lib/storage', () => ({ getStorage: () => mockStorage, LocalDiskStorage: class {} }));
+jest.mock('@/lib/db/mongodb', () => ({ getMongoClient: () => mockAdapterClient.get() }));
 
 import Conversion from '@/models/conversion';
 import User from '@/models/user';
@@ -39,7 +43,6 @@ if (!uri) {
 
   const USER = '507f1f77bcf86cd799439011';
   const HOUR_MS = 60 * 60 * 1000;
-  const dbName = `vellum_retention_test_${process.pid}_${Date.now()}`;
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vellum-retention-mongo-test-'));
   const OLD_INDEX_COLLECTIONS = ['conversions', 'userdocuments'];
 
@@ -81,6 +84,7 @@ if (!uri) {
   afterAll(async () => {
     await mongoose.connection.dropDatabase();
     await mongoose.disconnect();
+    await mockAdapterClient.close();
     fs.rmSync(root, { recursive: true, force: true });
   });
 
