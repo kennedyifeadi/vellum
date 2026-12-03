@@ -22,6 +22,7 @@ import {
 } from '@/lib/video-job-client';
 import { MIN_LOCK_PASSWORD_LENGTH, validateLockPassword } from '@/lib/pdf/lock-password';
 import { fileNameFromDisposition } from '@/lib/http/content-disposition';
+import { acceptAttribute } from '@/lib/tool-file-types';
 
 export interface DriveFile {
   isDriveFile: true;
@@ -792,33 +793,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
     }
   };
 
-  const getAcceptAttribute = () => {
-    switch (selectedTool) {
-      case 'merge-pdf':
-      case 'split-pdf':
-      case 'lock-pdf':
-      case 'find-pdf':
-        return '.pdf';
-      case 'image-to-pdf':
-        return '.jpg,.jpeg,.png,.webp,.gif,.tif,.tiff,.avif,.bmp';
-      case 'jpg-to-png':
-        return '.jpg,.jpeg';
-      case 'docx-to-pdf':
-        return '.docx,.doc';
-      case 'html-to-pdf':
-        return '.html';
-      case 'compress-pdf':
-        return '.pdf';
-      case 'image-compress':
-        return '.jpg,.jpeg,.png,.webp';
-      case 'video-compress':
-        return '.mp4,.mov,.avi';
-      case 'pdf-to-docx':
-        return '.pdf';
-      default:
-        return '.pdf,.docx,.doc,.jpg,.jpeg,.png,.webp,.mp4,.mov,.avi';
-    }
-  };
+  const getAcceptAttribute = () => acceptAttribute(selectedTool);
 
   const handleProcess = async () => {
     // Files added before a tool was chosen were checked only against the largest cap.
