@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import SideDrawer from '@/components/dashboard/SideDrawer';
+import SolutionsHero from '@/components/marketing/SolutionsHero';
 import ToolIcon from '@/components/shared/ToolIcon';
 import { ALL_TOOLS } from '@/lib/tools';
-import { SOLUTIONS_PATH, SOLUTIONS_TITLE, toolPageTitle, toolPath } from '@/lib/solutions-pages';
+import { SOLUTIONS_PATH, SOLUTIONS_TITLE, SOLUTIONS_TOOLS_ID, toolPageTitle, toolPath } from '@/lib/solutions-pages';
 
 function toolAt(pathname: string): string | null {
   const id = pathname.startsWith(`${SOLUTIONS_PATH}/`) ? pathname.slice(SOLUTIONS_PATH.length + 1) : null;
@@ -13,7 +14,7 @@ function toolAt(pathname: string): string | null {
 }
 
 /**
- * The Solutions list and its tool sheet. Each open tool has its own address: opening and closing
+ * The Solutions page and its tool sheet. Each open tool has its own address: opening and closing
  * one changes it without a reload, and Back closes the sheet, except while a file is processing.
  */
 export default function SolutionsTools({ initialTool }: { initialTool: string | null }) {
@@ -25,6 +26,8 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
   // Set when this page pushed the open tool's history entry, so closing goes back over it.
   const pushedEntryRef = useRef(false);
   const closingRef = useRef(false);
+  // The file the hero handed to the open sheet. Its own key gives each handoff a fresh sheet.
+  const [sheetFile, setSheetFile] = useState<{ file: File; key: number } | null>(null);
 
   // A shallow address change leaves the page's metadata as it was, so the title follows here.
   useEffect(() => {
@@ -54,9 +57,10 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const open = (id: string) => {
+  const open = (id: string, file: File | null = null) => {
     window.history.pushState(null, '', toolPath(id));
     pushedEntryRef.current = true;
+    setSheetFile((previous) => (file ? { file, key: (previous?.key ?? 0) + 1 } : null));
     setShownTool(id);
     setOpenTool(id);
   };
@@ -83,14 +87,9 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
   };
 
   return (
-    <div className="pt-20 pb-32">
-      <div className="max-w-3xl mx-auto px-6 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl mb-6">Our Solutions</h1>
-        <p className="text-lg text-gray-600 leading-relaxed">
-          Explore all the tools available in Vellum.
-        </p>
-      </div>
-      <ul className="max-w-3xl mx-auto px-6 mt-12 grid gap-3 sm:grid-cols-2">
+    <div className="pb-32">
+      <SolutionsHero onChooseTool={open} />
+      <ul id={SOLUTIONS_TOOLS_ID} className="max-w-3xl mx-auto px-6 mt-12 grid gap-3 sm:grid-cols-2">
         {ALL_TOOLS.map((tool) => (
           <li key={tool.id}>
             <Link
@@ -105,11 +104,11 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
         ))}
       </ul>
       <SideDrawer
-        key={shownTool ?? 'none'}
+        key={`${shownTool ?? 'none'}:${sheetFile?.key ?? 0}`}
         presentation="sheet"
         isOpen={openTool !== null}
         onClose={close}
-        file={null}
+        file={sheetFile?.file ?? null}
         toolId={shownTool}
         onBusyChange={onBusyChange}
       />
