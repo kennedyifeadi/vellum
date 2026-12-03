@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import SideDrawer from '@/components/dashboard/SideDrawer';
-import ToolIcon from '@/components/shared/ToolIcon';
+import SolutionsHero from '@/components/marketing/SolutionsHero';
+import SolutionsToolRows from '@/components/marketing/SolutionsToolRows';
+import { PRIMARY_PILL } from '@/components/marketing/solutionsStyles';
 import { ALL_TOOLS } from '@/lib/tools';
-import { SOLUTIONS_PATH, SOLUTIONS_TITLE, toolPageTitle, toolPath } from '@/lib/solutions-pages';
+import { SOLUTIONS_CLOSING, SOLUTIONS_PATH, SOLUTIONS_TITLE, toolPageTitle, toolPath } from '@/lib/solutions-pages';
 
 function toolAt(pathname: string): string | null {
   const id = pathname.startsWith(`${SOLUTIONS_PATH}/`) ? pathname.slice(SOLUTIONS_PATH.length + 1) : null;
@@ -13,7 +15,7 @@ function toolAt(pathname: string): string | null {
 }
 
 /**
- * The Solutions list and its tool sheet. Each open tool has its own address: opening and closing
+ * The Solutions page and its tool sheet. Each open tool has its own address: opening and closing
  * one changes it without a reload, and Back closes the sheet, except while a file is processing.
  */
 export default function SolutionsTools({ initialTool }: { initialTool: string | null }) {
@@ -25,6 +27,8 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
   // Set when this page pushed the open tool's history entry, so closing goes back over it.
   const pushedEntryRef = useRef(false);
   const closingRef = useRef(false);
+  // The file the hero handed to the open sheet. Its own key gives each handoff a fresh sheet.
+  const [sheetFile, setSheetFile] = useState<{ file: File; key: number } | null>(null);
 
   // A shallow address change leaves the page's metadata as it was, so the title follows here.
   useEffect(() => {
@@ -54,9 +58,10 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const open = (id: string) => {
+  const open = (id: string, file: File | null = null) => {
     window.history.pushState(null, '', toolPath(id));
     pushedEntryRef.current = true;
+    setSheetFile((previous) => (file ? { file, key: (previous?.key ?? 0) + 1 } : null));
     setShownTool(id);
     setOpenTool(id);
   };
@@ -83,33 +88,24 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
   };
 
   return (
-    <div className="pt-20 pb-32">
-      <div className="max-w-3xl mx-auto px-6 text-center">
-        <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl mb-6">Our Solutions</h1>
-        <p className="text-lg text-gray-600 leading-relaxed">
-          Explore all the tools available in Vellum.
-        </p>
-      </div>
-      <ul className="max-w-3xl mx-auto px-6 mt-12 grid gap-3 sm:grid-cols-2">
-        {ALL_TOOLS.map((tool) => (
-          <li key={tool.id}>
-            <Link
-              href={toolPath(tool.id)}
-              onClick={(e) => onToolLinkClick(e, tool.id)}
-              className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 text-ink hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus-ring"
-            >
-              <ToolIcon toolName={tool.title} />
-              <span className="text-sm font-semibold">{tool.title}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <div className="pb-16">
+      <SolutionsHero onChooseTool={open} />
+      <SolutionsToolRows onToolLinkClick={onToolLinkClick} />
+      <section aria-labelledby="solutions-closing-title" className="mx-auto max-w-[880px] px-6 py-24 text-center min-[900px]:py-32">
+        <h2 id="solutions-closing-title" className="text-[40px] leading-[1.05] font-bold tracking-[-0.03em] text-ink min-[900px]:text-[56px]">
+          {SOLUTIONS_CLOSING.title}
+        </h2>
+        <p className="mt-5 text-lg text-ink-secondary">{SOLUTIONS_CLOSING.lede}</p>
+        <Link href="/pricing" className={`${PRIMARY_PILL} mt-8`}>
+          See pricing
+        </Link>
+      </section>
       <SideDrawer
-        key={shownTool ?? 'none'}
+        key={`${shownTool ?? 'none'}:${sheetFile?.key ?? 0}`}
         presentation="sheet"
         isOpen={openTool !== null}
         onClose={close}
-        file={null}
+        file={sheetFile?.file ?? null}
         toolId={shownTool}
         onBusyChange={onBusyChange}
       />

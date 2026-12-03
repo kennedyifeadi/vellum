@@ -7,7 +7,9 @@ export default function MarketingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col min-h-screen overflow-x-hidden">
+    // Clipped rather than hidden where supported: a hidden overflow makes this a scroll container,
+    // which would take scroll-driven animations and sticky positioning away from the page's scroll.
+    <div className="flex flex-col min-h-screen overflow-x-hidden supports-[overflow:clip]:overflow-x-clip">
       <Navbar />
       <main className="flex-1 bg-surface">
         {children}

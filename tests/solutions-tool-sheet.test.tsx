@@ -1,6 +1,6 @@
 /** @jest-environment jsdom */
 import React from 'react';
-import { act, cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { ALL_TOOLS } from '@/lib/tools';
 
 jest.mock('next/script', () => ({ __esModule: true, default: () => null }));
@@ -40,6 +40,16 @@ class TestPointerEvent extends MouseEvent {
   }
 }
 (window as unknown as { PointerEvent: typeof TestPointerEvent }).PointerEvent ??= TestPointerEvent;
+
+// jsdom has no IntersectionObserver, which the page's tool clips use.
+globalThis.IntersectionObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+} as unknown as typeof IntersectionObserver;
 
 type FakeAnswer = { status?: number; json?: unknown; headers?: Record<string, string> };
 
@@ -86,8 +96,9 @@ function sheet() {
   return screen.queryByRole('dialog');
 }
 
+// On Solutions, the page behind the sheet has a file input of its own.
 function chooseFiles(files: File[]) {
-  const input = document.querySelector<HTMLInputElement>('input[type="file"]');
+  const input = (sheet() ?? document).querySelector<HTMLInputElement>('input[type="file"]');
   if (!input) throw new Error('no file input rendered');
   fireEvent.change(input, { target: { files } });
 }
@@ -174,7 +185,7 @@ describe('a guest on /solutions/merge-pdf', () => {
     await sessionChecked();
 
     expect(sheet()).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Merge PDF' })).toBeTruthy();
+    expect(within(sheet()!).getByRole('heading', { name: 'Merge PDF' })).toBeTruthy();
 
     const first = pdf('a.pdf');
     const second = pdf('b.pdf');
@@ -363,7 +374,7 @@ describe('the address', () => {
     fireEvent.click(screen.getByRole('link', { name: /Lock PDF/ }));
 
     expect(window.location.pathname).toBe('/solutions/lock-pdf');
-    expect(await screen.findByRole('heading', { name: 'Lock PDF' })).toBeTruthy();
+    expect(await within(sheet()!).findByRole('heading', { name: 'Lock PDF' })).toBeTruthy();
     expect(document.title).toBe('Lock PDF | Vellum');
 
     fireEvent.click(closeButton()!);
