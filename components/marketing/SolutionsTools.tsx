@@ -5,7 +5,7 @@ import Link from 'next/link';
 import SideDrawer from '@/components/dashboard/SideDrawer';
 import SolutionsHero from '@/components/marketing/SolutionsHero';
 import SolutionsToolRows from '@/components/marketing/SolutionsToolRows';
-import { PRIMARY_PILL } from '@/components/marketing/solutionsStyles';
+import { PRIMARY_PILL } from '@/components/marketing/marketingStyles';
 import { ALL_TOOLS } from '@/lib/tools';
 import { SOLUTIONS_CLOSING, SOLUTIONS_PATH, SOLUTIONS_TITLE, toolPageTitle, toolPath } from '@/lib/solutions-pages';
 
