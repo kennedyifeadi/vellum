@@ -37,7 +37,7 @@ export default function SolutionsToolRows({ onToolLinkClick }: { onToolLinkClick
             <span className="tabular-nums">{group.tools.length}</span>
           </h2>
           {group.rows.map((row) => (
-            <ToolRow key={row.id} id={row.id} videoSide={row.videoSide} onToolLinkClick={onToolLinkClick} />
+            <ToolRow key={row.id} row={row} onToolLinkClick={onToolLinkClick} />
           ))}
         </section>
       ))}
@@ -45,9 +45,10 @@ export default function SolutionsToolRows({ onToolLinkClick }: { onToolLinkClick
   );
 }
 
-type ToolRowProps = { id: ToolId; videoSide: VideoSide; onToolLinkClick: ToolLinkClick };
+type ToolRowProps = { row: { id: ToolId; videoSide: VideoSide }; onToolLinkClick: ToolLinkClick };
 
-function ToolRow({ id, videoSide, onToolLinkClick }: ToolRowProps) {
+function ToolRow({ row, onToolLinkClick }: ToolRowProps) {
+  const { id, videoSide } = row;
   const title = ALL_TOOLS.find((tool) => tool.id === id)?.title ?? id;
   const titleId = `${id}-title`;
 
@@ -72,7 +73,7 @@ function ToolRow({ id, videoSide, onToolLinkClick }: ToolRowProps) {
           <LimitFact label="As a guest" value={toolLimitSummary(id, 'guest')} />
           <LimitFact label="Signed in, on Basic" value={toolLimitSummary(id, 'Basic')} />
         </dl>
-        <Link href={toolPath(id)} onClick={(e) => onToolLinkClick(e, id)} className={`${PRIMARY_PILL} mt-8`}>
+        <Link href={toolPath(row.id)} onClick={(e) => onToolLinkClick(e, id)} className={`${PRIMARY_PILL} mt-8`}>
           Open {title}
         </Link>
       </div>

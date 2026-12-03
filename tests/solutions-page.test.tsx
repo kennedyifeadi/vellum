@@ -2,7 +2,7 @@
 import React from 'react';
 import { act, cleanup, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { toolLimitSummary } from '@/lib/upload-limits';
-import { SOLUTIONS_TOOL_GROUPS } from '@/lib/solutions-pages';
+import { SOLUTIONS_TOOL_GROUPS, SOLUTIONS_TOOLS_ID } from '@/lib/solutions-pages';
 
 jest.mock('next/script', () => ({ __esModule: true, default: () => null }));
 jest.mock('next/dynamic', () => ({ __esModule: true, default: () => () => null }));
@@ -267,7 +267,9 @@ describe('the drop-zone hero', () => {
     renderSolutions();
     await sessionChecked();
 
-    expect(within(hero()).getByRole('link', { name: 'Or browse all 12 tools' }).getAttribute('href')).toBe('#tools');
+    const link = within(hero()).getByRole('link', { name: 'Or browse all 12 tools' });
+    expect(link.getAttribute('href')).toBe(`/solutions#${SOLUTIONS_TOOLS_ID}`);
+    expect(document.getElementById(SOLUTIONS_TOOLS_ID)).toBeTruthy();
   });
 });
 

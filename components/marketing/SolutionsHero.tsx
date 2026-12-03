@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Link from 'next/link';
 import { ALL_TOOLS } from '@/lib/tools';
 import type { ToolId } from '@/lib/tool-limits';
 import { fileExtension, toolsForFile } from '@/lib/tool-file-types';
-import { SOLUTIONS_HERO, SOLUTIONS_TOOLS_ID } from '@/lib/solutions-pages';
+import { SOLUTIONS_HERO } from '@/lib/solutions-pages';
 import { PRIMARY_PILL } from '@/components/marketing/solutionsStyles';
 
 const ACCEPTED_KINDS = 'PDF, Word, images, video and HTML';
@@ -76,12 +77,12 @@ export default function SolutionsHero({ onChooseTool }: SolutionsHeroProps) {
       </div>
 
       <p className="mt-8 text-sm text-ink-muted">
-        <a
-          href={`#${SOLUTIONS_TOOLS_ID}`}
+        <Link
+          href="/solutions#tools"
           className="inline-flex min-h-11 items-center rounded-full px-3 font-medium text-ink-secondary underline-offset-4 hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"
         >
           Or browse all {ALL_TOOLS.length} tools
-        </a>
+        </Link>
       </p>
     </section>
   );
