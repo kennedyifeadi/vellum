@@ -41,6 +41,16 @@ class TestPointerEvent extends MouseEvent {
 }
 (window as unknown as { PointerEvent: typeof TestPointerEvent }).PointerEvent ??= TestPointerEvent;
 
+// jsdom has no IntersectionObserver, which the page's tool clips use.
+globalThis.IntersectionObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+} as unknown as typeof IntersectionObserver;
+
 type FakeAnswer = { status?: number; json?: unknown; headers?: Record<string, string> };
 
 function answer({ status = 200, json, headers = {} }: FakeAnswer = {}) {

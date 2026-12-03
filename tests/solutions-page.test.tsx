@@ -1,6 +1,8 @@
 /** @jest-environment jsdom */
 import React from 'react';
 import { act, cleanup, configure, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { toolLimitSummary } from '@/lib/upload-limits';
+import { SOLUTIONS_TOOL_GROUPS } from '@/lib/solutions-pages';
 
 jest.mock('next/script', () => ({ __esModule: true, default: () => null }));
 jest.mock('next/dynamic', () => ({ __esModule: true, default: () => () => null }));
@@ -21,6 +23,31 @@ import SolutionsTools from '@/components/marketing/SolutionsTools';
 jest.setTimeout(30_000);
 // The sheet leaves the page only once its exit animation ends.
 configure({ asyncUtilTimeout: 10_000 });
+
+// jsdom has no IntersectionObserver; the clips' own tests drive one.
+globalThis.IntersectionObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+} as unknown as typeof IntersectionObserver;
+
+const ROW_ORDER = [
+  'merge-pdf',
+  'split-pdf',
+  'compress-pdf',
+  'lock-pdf',
+  'find-pdf',
+  'image-to-pdf',
+  'jpg-to-png',
+  'image-compress',
+  'video-compress',
+  'docx-to-pdf',
+  'pdf-to-docx',
+  'html-to-pdf',
+] as const;
 
 const PDF_SUGGESTIONS = ['Compress PDF', 'Merge PDF', 'Split PDF', 'Lock PDF', 'Find in PDF', 'PDF to DOCX'];
 
@@ -241,5 +268,95 @@ describe('the drop-zone hero', () => {
     await sessionChecked();
 
     expect(within(hero()).getByRole('link', { name: 'Or browse all 12 tools' }).getAttribute('href')).toBe('#tools');
+  });
+});
+
+describe('the tool rows', () => {
+  function rows() {
+    return Array.from(document.querySelectorAll<HTMLElement>('#tools article[data-tool]'));
+  }
+
+  it('show all 12 tools in their groups, in order, with clips on alternating sides', async () => {
+    renderSolutions();
+    await sessionChecked();
+
+    expect(rows().map((row) => row.dataset.tool)).toEqual(ROW_ORDER);
+    expect(rows().map((row) => row.querySelector<HTMLElement>('[data-video-side]')!.dataset.videoSide)).toEqual(
+      ROW_ORDER.map((_, i) => (i % 2 === 0 ? 'left' : 'right')),
+    );
+    for (const group of SOLUTIONS_TOOL_GROUPS) {
+      const section = document.getElementById(group.id)!;
+      expect(section.closest('#tools')).toBeTruthy();
+      expect(within(section).getByRole('heading', { level: 2 }).textContent).toBe(`${group.title}${group.tools.length}`);
+      expect(Array.from(section.querySelectorAll<HTMLElement>('article')).map((a) => a.dataset.tool)).toEqual(group.tools);
+    }
+  });
+
+  it("give each tool's guest and Basic limits from the limits themselves", async () => {
+    renderSolutions();
+    await sessionChecked();
+
+    for (const row of rows()) {
+      const id = row.dataset.tool as (typeof ROW_ORDER)[number];
+      expect(within(row).getByText('As a guest').nextElementSibling!.textContent).toBe(toolLimitSummary(id, 'guest'));
+      expect(within(row).getByText('Signed in, on Basic').nextElementSibling!.textContent).toBe(toolLimitSummary(id, 'Basic'));
+    }
+  });
+
+  it('give each tool a decorative clip beside the text that says what it does', async () => {
+    renderSolutions();
+    await sessionChecked();
+
+    for (const row of rows()) {
+      const video = row.querySelector('video')!;
+      expect(video.getAttribute('aria-hidden')).toBe('true');
+      expect(video.getAttribute('poster')).toBe(`/solutions/${row.dataset.tool}.jpg`);
+      expect(within(row).getByRole('heading', { level: 3 })).toBeTruthy();
+    }
+  });
+
+  it('open the sheet in place with "Open <tool>", with no file in it', async () => {
+    renderSolutions();
+    await sessionChecked();
+    choose(pdf('contract.pdf'));
+    const link = screen.getByRole('link', { name: 'Open Find in PDF' });
+    expect(link.getAttribute('href')).toBe('/solutions/find-pdf');
+
+    fireEvent.click(link);
+
+    expect(window.location.pathname).toBe('/solutions/find-pdf');
+    const dialog = sheet()!;
+    expect(within(dialog).getByRole('heading', { name: 'Find in PDF' })).toBeTruthy();
+    expect(within(dialog).queryByText(/Selected Files/)).toBeNull();
+  });
+
+  it.each([['ctrlKey'], ['metaKey'], ['shiftKey']])('leave a click with %s to the browser', async (modifier) => {
+    renderSolutions();
+    await sessionChecked();
+    const link = screen.getByRole('link', { name: 'Open Merge PDF' });
+    let defaultPrevented: boolean | null = null;
+    // Records what the page did with the click, then stops jsdom, which cannot navigate.
+    const record = (e: Event) => {
+      defaultPrevented = e.defaultPrevented;
+      e.preventDefault();
+    };
+    window.addEventListener('click', record);
+
+    fireEvent.click(link, { [modifier]: true });
+    window.removeEventListener('click', record);
+
+    expect(defaultPrevented).toBe(false);
+    expect(sheet()).toBeNull();
+    expect(window.location.pathname).toBe('/solutions');
+  });
+});
+
+describe('the closing call to action', () => {
+  it('points to pricing', async () => {
+    renderSolutions();
+    await sessionChecked();
+
+    expect(screen.getByRole('heading', { name: 'Need bigger files?' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'See pricing' }).getAttribute('href')).toBe('/pricing');
   });
 });

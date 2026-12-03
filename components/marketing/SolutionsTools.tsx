@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import SideDrawer from '@/components/dashboard/SideDrawer';
 import SolutionsHero from '@/components/marketing/SolutionsHero';
-import ToolIcon from '@/components/shared/ToolIcon';
+import SolutionsToolRows from '@/components/marketing/SolutionsToolRows';
+import { PRIMARY_PILL } from '@/components/marketing/solutionsStyles';
 import { ALL_TOOLS } from '@/lib/tools';
-import { SOLUTIONS_PATH, SOLUTIONS_TITLE, SOLUTIONS_TOOLS_ID, toolPageTitle, toolPath } from '@/lib/solutions-pages';
+import { SOLUTIONS_CLOSING, SOLUTIONS_PATH, SOLUTIONS_TITLE, toolPageTitle, toolPath } from '@/lib/solutions-pages';
 
 function toolAt(pathname: string): string | null {
   const id = pathname.startsWith(`${SOLUTIONS_PATH}/`) ? pathname.slice(SOLUTIONS_PATH.length + 1) : null;
@@ -87,22 +88,18 @@ export default function SolutionsTools({ initialTool }: { initialTool: string | 
   };
 
   return (
-    <div className="pb-32">
+    <div className="pb-16">
       <SolutionsHero onChooseTool={open} />
-      <ul id={SOLUTIONS_TOOLS_ID} className="max-w-3xl mx-auto px-6 mt-12 grid gap-3 sm:grid-cols-2">
-        {ALL_TOOLS.map((tool) => (
-          <li key={tool.id}>
-            <Link
-              href={toolPath(tool.id)}
-              onClick={(e) => onToolLinkClick(e, tool.id)}
-              className="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 text-ink hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-focus-ring"
-            >
-              <ToolIcon toolName={tool.title} />
-              <span className="text-sm font-semibold">{tool.title}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <SolutionsToolRows onToolLinkClick={onToolLinkClick} />
+      <section aria-labelledby="solutions-closing-title" className="mx-auto max-w-[880px] px-6 py-24 text-center min-[900px]:py-32">
+        <h2 id="solutions-closing-title" className="text-[40px] leading-[1.05] font-bold tracking-[-0.03em] text-ink min-[900px]:text-[56px]">
+          {SOLUTIONS_CLOSING.title}
+        </h2>
+        <p className="mt-5 text-lg text-ink-secondary">{SOLUTIONS_CLOSING.lede}</p>
+        <Link href="/pricing" className={`${PRIMARY_PILL} mt-8`}>
+          See pricing
+        </Link>
+      </section>
       <SideDrawer
         key={`${shownTool ?? 'none'}:${sheetFile?.key ?? 0}`}
         presentation="sheet"
