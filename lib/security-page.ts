@@ -1,5 +1,6 @@
 import { MIN_LOCK_PASSWORD_LENGTH } from '@/lib/pdf/lock-password';
 import { STORAGE_LIMITS } from '@/lib/storage-limits';
+import { VIDEO_RESULT_TTL_HOURS } from '@/lib/video/video-result-ttl';
 
 // The Security page's words, in one place. Each fact was checked against the code it describes;
 // recheck it there before changing it.
@@ -62,13 +63,18 @@ export const SECURITY_SECTIONS: SecuritySection[] = [
     facts: [
       {
         lead: 'No account.',
-        rest: 'Your files are converted and handed back, not stored. Compress Video holds your upload only while it works and keeps the result for 24 hours.',
+        rest: `Your files are converted and handed back, not stored. Compress Video holds your upload only while it works and keeps the result for ${VIDEO_RESULT_TTL_HOURS} hours.`,
       },
       {
         lead: 'Signed in.',
-        rest: `Results, history and uploaded documents are deleted after your plan's period: Basic ${Basic.retentionDays} days, Pro ${Pro.retentionDays}, Enterprise ${Enterprise.retentionDays}.`,
+        rest:
+          `Results, history and uploaded documents are deleted after your plan's period: Basic ${Basic.retentionDays} days, Pro ${Pro.retentionDays}, Enterprise ${Enterprise.retentionDays}. ` +
+          `Compressed videos go after ${VIDEO_RESULT_TTL_HOURS} hours.`,
       },
-      { lead: 'Auto-delete on.', rest: "Results from the PDF and image tools aren't stored at all." },
+      {
+        lead: 'Auto-delete on.',
+        rest: `Results aren't stored at all, except Compress Video's, which are kept for ${VIDEO_RESULT_TTL_HOURS} hours.`,
+      },
     ],
   },
   {

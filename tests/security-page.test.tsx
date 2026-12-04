@@ -3,6 +3,7 @@ import React from 'react';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { STORAGE_LIMITS } from '@/lib/storage-limits';
 import { FILE_LIFE_STEPS, SECURITY_DESCRIPTION, SECURITY_HERO, SECURITY_TITLE } from '@/lib/security-page';
+import { VIDEO_RESULT_TTL_HOURS } from '@/lib/video/video-result-ttl';
 import { FakeIntersectionObserver, scrollTo, trackPosition } from './helpers/scrollClips';
 
 jest.mock('next/image', () => ({
@@ -137,6 +138,30 @@ describe('the Security page', () => {
     expect(line.closest('li')!.textContent).toContain(
       `Basic ${Basic.retentionDays} days, Pro ${Pro.retentionDays}, Enterprise ${Enterprise.retentionDays}.`,
     );
+  });
+
+  it('says signed-in compressed videos go after the video period, not the plan’s', () => {
+    renderPage();
+
+    const line = within(document.getElementById('deleted-on-time')!).getByText('Signed in.').closest('li')!;
+    expect(line.textContent).toMatch(new RegExp(`Compressed videos go after ${VIDEO_RESULT_TTL_HOURS} hours\\.$`));
+  });
+
+  it('says auto-delete covers every tool but Compress Video, which keeps its result for the video period', () => {
+    renderPage();
+
+    const line = within(document.getElementById('deleted-on-time')!).getByText('Auto-delete on.').closest('li')!;
+    expect(line.textContent).not.toContain('PDF and image tools');
+    expect(line.textContent).toBe(
+      `Auto-delete on. Results aren't stored at all, except Compress Video's, which are kept for ${VIDEO_RESULT_TTL_HOURS} hours.`,
+    );
+  });
+
+  it('gives guests the same video period', () => {
+    renderPage();
+
+    const line = within(document.getElementById('deleted-on-time')!).getByText('No account.').closest('li')!;
+    expect(line.textContent).toContain(`keeps the result for ${VIDEO_RESULT_TTL_HOURS} hours.`);
   });
 
   it('says that deleting an account takes everything stored with it', () => {
