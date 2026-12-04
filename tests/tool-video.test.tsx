@@ -2,59 +2,14 @@
 import React from 'react';
 import { act, cleanup, render } from '@testing-library/react';
 import ToolVideo from '@/components/marketing/ToolVideo';
+import { FakeIntersectionObserver, scrollTo, trackPosition } from './helpers/scrollClips';
 
 jest.setTimeout(30_000);
-
-type Report = { ratio: number; isIntersecting?: boolean; coversScreen?: number };
-
-class FakeIntersectionObserver {
-  static all: FakeIntersectionObserver[] = [];
-  readonly targets = new Set<Element>();
-
-  constructor(
-    readonly callback: IntersectionObserverCallback,
-    readonly options: IntersectionObserverInit = {},
-  ) {
-    FakeIntersectionObserver.all.push(this);
-  }
-
-  observe(target: Element) {
-    this.targets.add(target);
-  }
-
-  unobserve(target: Element) {
-    this.targets.delete(target);
-  }
-
-  disconnect() {
-    this.targets.clear();
-  }
-
-  takeRecords() {
-    return [];
-  }
-}
-
-const SCREEN_HEIGHT = 800;
 
 /** Turns or resizes the screen across the 900px breakpoint. */
 function setNarrow(value: boolean) {
   narrow = value;
   act(() => widthListeners.forEach((listener) => listener()));
-}
-
-/** What every observer watching the clip would report as it scrolls to this point. */
-function scrollTo(video: HTMLVideoElement, { ratio, isIntersecting = ratio > 0, coversScreen = 0 }: Report) {
-  const entry = {
-    target: video,
-    intersectionRatio: ratio,
-    isIntersecting,
-    rootBounds: { height: SCREEN_HEIGHT } as DOMRectReadOnly,
-    intersectionRect: { height: coversScreen * SCREEN_HEIGHT } as DOMRectReadOnly,
-  } as unknown as IntersectionObserverEntry;
-  for (const observer of FakeIntersectionObserver.all.filter((o) => o.targets.has(video))) {
-    act(() => observer.callback([entry], observer as unknown as IntersectionObserver));
-  }
 }
 
 const PHONE_QUERY = '(max-width: 899.98px)';
@@ -69,15 +24,7 @@ let load: jest.SpyInstance;
 function renderClip() {
   render(<ToolVideo toolId="merge-pdf" />);
   const video = document.querySelector('video')!;
-  // jsdom keeps no playback position; this one is enough to see what the clip was told.
-  let position = 0;
-  Object.defineProperty(video, 'currentTime', {
-    configurable: true,
-    get: () => position,
-    set: (value: number) => {
-      position = value;
-    },
-  });
+  trackPosition(video);
   return video;
 }
 

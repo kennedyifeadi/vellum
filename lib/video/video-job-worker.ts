@@ -8,13 +8,13 @@ import {
   type VideoJobStore,
   type VideoOutputFormat,
 } from '@/lib/video/video-job-store';
+import { VIDEO_RESULT_TTL_MS } from '@/lib/video/video-result-ttl';
 
 // Runs Compress Video's queued jobs in this process. It imports nothing from Next, and all
 // it shares with other processes is the store and the storage, so it can move to a process
 // of its own unchanged.
 
 const SECOND_MS = 1000;
-const HOUR_MS = 60 * 60 * SECOND_MS;
 
 // A running job's lease, renewed on every heartbeat. If the process dies, the job is
 // requeued once the lease runs out: a minute after the last heartbeat at most. Three
@@ -30,9 +30,6 @@ export const VIDEO_JOB_SWEEP_MS = 5 * 60 * SECOND_MS;
 // A job whose worker died twice is failed rather than tried a third time: the video itself
 // may be what kills it.
 export const VIDEO_JOB_MAX_ATTEMPTS = 2;
-
-/** How long a finished job's result is kept for download (an owner decision, #115). */
-export const VIDEO_RESULT_TTL_MS = 24 * HOUR_MS;
 
 export const WORKER_STOPPED_MESSAGE =
   'This video could not be compressed because the server restarted while it was being compressed. Please try again.';

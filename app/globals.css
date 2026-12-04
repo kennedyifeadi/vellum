@@ -71,25 +71,25 @@ html, body {
   scroll-behavior: smooth;
 }
 /*
-  Solutions: the hero rises in on load, and each tool row's clip slides in from its own side
-  while its text rises, driven by scrolling. Browsers without scroll-driven animation, and
-  visitors who asked for less motion, see the content in place.
+  Solutions and Security: the hero rises in on load, and each row's clip or still slides in from
+  its own side while its text rises, driven by scrolling. Browsers without scroll-driven
+  animation, and visitors who asked for less motion, see the content in place.
 */
-@keyframes solutions-rise {
+@keyframes marketing-rise {
   from {
     opacity: 0;
-    transform: translateY(var(--solutions-rise, 48px));
+    transform: translateY(var(--marketing-rise, 48px));
   }
 }
 
-@keyframes solutions-from-left {
+@keyframes marketing-from-left {
   from {
     opacity: 0;
     transform: translateX(-80px);
   }
 }
 
-@keyframes solutions-from-right {
+@keyframes marketing-from-right {
   from {
     opacity: 0;
     transform: translateX(80px);
@@ -97,25 +97,25 @@ html, body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .solutions-hero {
-    --solutions-rise: 24px;
-    animation: solutions-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .marketing-hero {
+    --marketing-rise: 24px;
+    animation: marketing-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @supports (animation-timeline: view()) {
-    .solutions-row-media,
-    .solutions-row-text {
-      animation: solutions-rise linear both;
+    .marketing-row-media,
+    .marketing-row-text {
+      animation: marketing-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
     }
 
-    .solutions-row-media[data-video-side='left'] {
-      animation-name: solutions-from-left;
+    .marketing-row-media[data-media-side='left'] {
+      animation-name: marketing-from-left;
     }
 
-    .solutions-row-media[data-video-side='right'] {
-      animation-name: solutions-from-right;
+    .marketing-row-media[data-media-side='right'] {
+      animation-name: marketing-from-right;
     }
   }
 }

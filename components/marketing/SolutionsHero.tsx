@@ -6,7 +6,7 @@ import { ALL_TOOLS } from '@/lib/tools';
 import type { ToolId } from '@/lib/tool-limits';
 import { fileExtension, toolsForFile } from '@/lib/tool-file-types';
 import { SOLUTIONS_HERO } from '@/lib/solutions-pages';
-import { PRIMARY_PILL } from '@/components/marketing/solutionsStyles';
+import { PRIMARY_PILL } from '@/components/marketing/marketingStyles';
 
 const ACCEPTED_KINDS = 'PDF, Word, images, video and HTML';
 
@@ -60,7 +60,7 @@ export default function SolutionsHero({ onChooseTool }: SolutionsHeroProps) {
   };
 
   return (
-    <section className="solutions-hero mx-auto max-w-[1040px] px-6 pt-16 pb-12 text-center sm:pt-24">
+    <section className="marketing-hero mx-auto max-w-[1040px] px-6 pt-16 pb-12 text-center sm:pt-24">
       <h1 className="mx-auto max-w-[960px] text-[44px] leading-[1.05] font-bold tracking-[-0.035em] text-ink sm:text-[64px] lg:text-[80px]">
         {SOLUTIONS_HERO.title}
       </h1>

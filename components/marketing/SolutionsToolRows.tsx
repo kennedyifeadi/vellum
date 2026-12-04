@@ -9,7 +9,7 @@ import {
   toolPath,
 } from '@/lib/solutions-pages';
 import ToolVideo from '@/components/marketing/ToolVideo';
-import { PRIMARY_PILL } from '@/components/marketing/solutionsStyles';
+import { PRIMARY_PILL } from '@/components/marketing/marketingStyles';
 
 type ToolLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => void;
 type VideoSide = 'left' | 'right';
@@ -59,12 +59,12 @@ function ToolRow({ row, onToolLinkClick }: ToolRowProps) {
       className="grid items-center gap-8 py-12 min-[900px]:grid-cols-12 min-[900px]:gap-12 min-[900px]:py-16"
     >
       <div
-        data-video-side={videoSide}
-        className={`solutions-row-media min-[900px]:col-span-7 ${videoSide === 'right' ? 'min-[900px]:order-last' : ''}`}
+        data-media-side={videoSide}
+        className={`marketing-row-media min-[900px]:col-span-7 ${videoSide === 'right' ? 'min-[900px]:order-last' : ''}`}
       >
         <ToolVideo toolId={id} />
       </div>
-      <div className="solutions-row-text min-[900px]:col-span-5">
+      <div className="marketing-row-text min-[900px]:col-span-5">
         <h3 id={titleId} className="text-[32px] leading-[1.1] font-bold tracking-[-0.03em] text-ink min-[900px]:text-[44px]">
           {title}
         </h3>

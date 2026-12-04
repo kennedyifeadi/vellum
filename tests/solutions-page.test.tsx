@@ -283,7 +283,7 @@ describe('the tool rows', () => {
     await sessionChecked();
 
     expect(rows().map((row) => row.dataset.tool)).toEqual(ROW_ORDER);
-    expect(rows().map((row) => row.querySelector<HTMLElement>('[data-video-side]')!.dataset.videoSide)).toEqual(
+    expect(rows().map((row) => row.querySelector<HTMLElement>('[data-media-side]')!.dataset.mediaSide)).toEqual(
       ROW_ORDER.map((_, i) => (i % 2 === 0 ? 'left' : 'right')),
     );
     for (const group of SOLUTIONS_TOOL_GROUPS) {

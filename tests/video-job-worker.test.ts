@@ -6,13 +6,13 @@ import {
   VIDEO_JOB_LEASE_MS,
   VIDEO_JOB_POLL_MS,
   VIDEO_JOB_SWEEP_MS,
-  VIDEO_RESULT_TTL_MS,
   VideoJobFailure,
   VideoJobWorker,
   WORKER_STOPPED_MESSAGE,
   type EncodedVideo,
   type VideoEncodeRequest,
 } from '@/lib/video/video-job-worker';
+import { VIDEO_RESULT_TTL_MS } from '@/lib/video/video-result-ttl';
 import { createMemoryStorage, createMemoryVideoJobStore } from './helpers/memoryVideoJobStore';
 import { newJob } from './helpers/videoJobStoreContract';
 
