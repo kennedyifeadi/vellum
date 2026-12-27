@@ -137,7 +137,7 @@ function VideoScene() {
     <Scene name="video" title={title}>
       <div
         data-video-text
-        className={`${SCENE_TEXT} ${IN_PLACE} ${PLACES['top-left']} rounded-card transition-opacity duration-200 data-[covered]:focus-within:bg-surface data-[covered]:focus-within:outline-12 data-[covered]:focus-within:outline-surface data-[covered]:not-focus-within:pointer-events-none data-[covered]:not-focus-within:opacity-0`}
+        className={`${SCENE_TEXT} ${IN_PLACE} ${PLACES['top-left']} rounded-card transition-opacity duration-200 data-[covered]:focus-within:bg-surface data-[covered]:focus-within:shadow-[0_0_0_12px_var(--color-surface)] data-[covered]:not-focus-within:pointer-events-none data-[covered]:not-focus-within:opacity-0`}
       >
         <p>{text}</p>
         <ToolLinks tools={tools} />

@@ -9,11 +9,11 @@ const LISTED_TOOLS = HOME_TOOL_LIST.flatMap((id) => ALL_TOOLS.filter((tool) => t
 /** Every tool by name, as one run of large links. */
 export default function HomeToolList() {
   return (
-    <section id="tools" aria-labelledby="tools-title" className="scroll-mt-0 bg-surface px-(--home-edge) pt-[18vh] pb-[20vh]">
+    <section id="tools" aria-labelledby="tools-title" className="bg-surface px-(--home-edge) pt-[18vh] pb-[20vh]">
       <h2 id="tools-title" className="mb-6 text-[22px] font-semibold tracking-[-0.015em] text-ink">
         {HOME_TOOL_LIST_TITLE}
       </h2>
-      <p className="text-[clamp(34px,6vw,104px)] leading-[1.08] font-[620] tracking-[-0.045em] text-pretty text-ink-disabled">
+      <p className="text-[clamp(34px,6vw,104px)] leading-[1.08] font-[620] tracking-[-0.045em] text-pretty text-ink-muted">
         {LISTED_TOOLS.map((tool, i) => (
           <Fragment key={tool.id}>
             {i > 0 && ', '}
