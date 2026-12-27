@@ -223,7 +223,6 @@ export default function Navbar() {
 
             {/* Static links */}
             {[
-              { name: "About", href: "/about" },
               { name: "Pricing", href: "/pricing" },
               { name: "Security", href: "/security" },
               { name: "Contact Sales", href: "/contact" },
@@ -332,7 +331,6 @@ export default function Navbar() {
                 </AnimatePresence>
 
                 {[
-                  { name: 'About', href: '/about' },
                   { name: 'Pricing', href: '/pricing' },
                   { name: 'Security', href: '/security' },
                   { name: 'Contact', href: '/contact' },
