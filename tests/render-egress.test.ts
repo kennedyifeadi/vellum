@@ -1,8 +1,8 @@
-import dgram from 'dgram';
 import http from 'http';
 import net, { type AddressInfo, type Socket } from 'net';
 import type { Browser, LaunchOptions, Page } from 'puppeteer';
 import { allBrowsersExited, leftoverChromiumProcesses } from './helpers/heldRenders';
+import { listenOnTcpAndUdp } from './helpers/tcpAndUdpPort';
 
 // Real Chromium launches; a loaded machine can take several seconds for each.
 jest.setTimeout(120_000);
@@ -100,12 +100,8 @@ async function startRecorder(): Promise<Recorder> {
     received.push(`upgrade ${req.url}`);
     socket.destroy();
   });
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address() as AddressInfo;
-
-  const udp = dgram.createSocket('udp4');
+  const { port, udp } = await listenOnTcpAndUdp(server);
   udp.on('message', () => received.push('udp datagram'));
-  await new Promise<void>((resolve) => udp.bind(port, '127.0.0.1', resolve));
 
   return {
     port,
