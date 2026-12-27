@@ -13,7 +13,7 @@ describe('the web manifest', () => {
       short_name: 'Vellum',
       start_url: '/',
       display: 'standalone',
-      theme_color: '#4f46e5',
+      theme_color: '#3858fb',
       background_color: '#ffffff',
     });
   });
@@ -33,6 +33,19 @@ describe('the web manifest', () => {
 });
 
 describe('the app icons', () => {
+  const brandBlue = /--color-brand-strong:\s*(#[0-9a-f]{6});/.exec(read('app/globals.css').toString())?.[1];
+
+  it('are the brand blue, like the site and the browser bar', () => {
+    expect(manifest().theme_color).toBe(brandBlue);
+    expect(read('public/brand/favicon.svg').toString()).toContain(`fill="${brandBlue}"`);
+  });
+
+  it.each(['favicon-32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'])('%s is the same blue', async (file) => {
+    const { data, info } = await sharp(read(`public/brand/${file}`)).raw().toBuffer({ resolveWithObject: true });
+    const besideTheMark = (Math.floor(info.height / 2) * info.width + Math.floor(info.width * 0.06)) * info.channels;
+    expect(`#${data.subarray(besideTheMark, besideTheMark + 3).toString('hex')}`).toBe(brandBlue);
+  });
+
   it('are the brand files, unchanged', () => {
     expect(read('app/icon.svg').equals(read('public/brand/favicon.svg'))).toBe(true);
     expect(read('app/apple-icon.png').equals(read('public/brand/apple-touch-icon.png'))).toBe(true);

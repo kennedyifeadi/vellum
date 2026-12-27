@@ -35,7 +35,7 @@ export default function DragAndDrop() {
     <motion.div 
       onClick={handleAreaClick}
       whileHover={{ scale: 1.005, opacity: 0.98 }}
-      className="w-full h-40 md:h-56 border-2 border-dashed border-[#6366f1] rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-all bg-[#fbfcfd] hover:bg-[#f8fafc] group"
+      className="w-full h-40 md:h-56 border-2 border-dashed border-brand-strong rounded-2xl flex flex-col items-center justify-center gap-2 cursor-pointer transition-all bg-[#fbfcfd] hover:bg-[#f8fafc] group"
     >
       {/* Invisible File Input */}
       <input 
@@ -46,7 +46,7 @@ export default function DragAndDrop() {
         accept=".pdf,.docx,.doc,.jpg,.jpeg,.png"
       />
 
-      <div className="w-12 h-12 rounded-full bg-[#f0f2fe] flex items-center justify-center text-[#4f46e5] group-hover:scale-110 transition-transform">
+      <div className="w-12 h-12 rounded-full bg-brand-tint flex items-center justify-center text-brand-strong group-hover:scale-110 transition-transform">
         <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
         </svg>
@@ -56,7 +56,7 @@ export default function DragAndDrop() {
       <div className="flex gap-2 mt-2">
         <button 
           onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
-          className="h-8 px-4 bg-brand-strong text-on-brand text-xs font-medium rounded-lg shadow-sm shadow-[#6366f1]/20 hover:bg-brand-hover transition-colors"
+          className="h-8 px-4 bg-brand-strong text-on-brand text-xs font-medium rounded-lg shadow-sm shadow-brand-strong/20 hover:bg-brand-hover transition-colors"
         >
           + Upload File
         </button>

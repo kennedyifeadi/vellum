@@ -112,7 +112,7 @@ export default function ToolsCarousel() {
             {/* Header: Logo & Controls */}
             <div className="flex items-center justify-between mb-4">
               <div className="font-bold text-gray-900 flex items-center gap-2 text-lg tracking-tight">
-                <div className="w-6 h-6 bg-indigo-700 rounded-full flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 bg-brand-strong rounded-full flex items-center justify-center shrink-0">
                   <span className="text-white text-[10px]">V</span>
                 </div>
                 <AnimatePresence mode="wait">

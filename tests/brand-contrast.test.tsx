@@ -4,6 +4,9 @@ import path from 'path';
 import React from 'react';
 import { cleanup, render, screen } from '@testing-library/react';
 import { AuthButton } from '@/components/auth/AuthComponents';
+import { EMAIL_BRAND } from '@/lib/email/brand-colours';
+import { getSupportTicketEmailHtml } from '@/lib/email/templates/supportTicketEmail';
+import { getWelcomeEmailHtml } from '@/lib/email/templates/welcomeEmail';
 
 afterEach(cleanup);
 
@@ -62,33 +65,21 @@ function contrast(first: string, second: string): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-const SOURCE_DIRS = ['components/dashboard', 'components/auth', 'app/dashboard', 'app/(auth)'];
-
 function sourceFiles(dir: string): string[] {
   return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
     const relative = path.join(dir, entry.name);
     if (entry.isDirectory()) return sourceFiles(relative);
-    return entry.name.endsWith('.tsx') ? [relative] : [];
+    return /\.(tsx?|css|svg)$/.test(entry.name) ? [relative] : [];
   });
 }
 
-// Each quoted class list that sets white text on the lighter indigo under the same variant.
-function whiteOnLightIndigo(source: string): string[] {
-  const classLists = source.match(/(["'`])(?:(?!\1)[^\n])*\1/g) ?? [];
-  return classLists.filter((classList) => {
-    const classes = classList.slice(1, -1).split(/\s+/);
-    return classes.some((name) => {
-      const variant = /^((?:[\w-]+:)*)bg-\[#6366f1\]$/.exec(name)?.[1];
-      return variant !== undefined && classes.includes(`${variant}text-white`);
-    });
-  });
-}
+const OLD_INDIGO = /#(?:6366f1|4f46e5|4338ca|818cf8|c7d2fe)\b|\b99, ?102, ?241\b|\bindigo-\d+/i;
+
+// Help's Storage tile has a colour of its own among its neighbours.
+const isAllowed = (file: string, line: string) =>
+  file.endsWith(path.join('help', 'page.tsx')) && line.includes("id: 'storage'");
 
 describe('filled brand buttons', () => {
-  it('the lighter indigo is below AA for white text, which is why buttons do not fill with it', () => {
-    expect(contrast(tokenValue('color-on-brand'), tokenValue('color-brand'))).toBeLessThan(AA_TEXT_CONTRAST);
-  });
-
   it.each(['color-brand-strong', 'color-brand-hover'])('%s meets AA for on-brand text', (fill) => {
     expect(contrast(tokenValue('color-on-brand'), tokenValue(fill))).toBeGreaterThanOrEqual(AA_TEXT_CONTRAST);
   });
@@ -101,12 +92,41 @@ describe('filled brand buttons', () => {
     expect(classes).toContain('hover:bg-brand-hover');
     expect(classes).toContain('text-on-brand');
   });
+});
 
-  it('no dashboard or sign-in page puts white text on the lighter indigo', () => {
-    const offenders = SOURCE_DIRS.flatMap(sourceFiles).flatMap((file) =>
-      whiteOnLightIndigo(read(file)).map((classList) => `${file}: ${classList}`),
+describe('brand text', () => {
+  it.each(['color-surface', 'color-surface-muted', 'color-brand-tint'])('meets AA on %s', (ground) => {
+    expect(contrast(tokenValue('color-brand-strong'), tokenValue(ground))).toBeGreaterThanOrEqual(AA_TEXT_CONTRAST);
+  });
+});
+
+describe('the old indigo', () => {
+  it('is written nowhere in the site, its emails or its icons', () => {
+    const leftovers = ['app', 'components', 'lib', 'public/brand'].flatMap(sourceFiles).flatMap((file) =>
+      read(file)
+        .split('\n')
+        .filter((line) => OLD_INDIGO.test(line) && !isAllowed(file, line))
+        .map((line) => `${file}: ${line.trim()}`),
     );
 
-    expect(offenders).toEqual([]);
+    expect(leftovers).toEqual([]);
+  });
+});
+
+describe('the emails', () => {
+  it('use the same blues as the site', () => {
+    expect(EMAIL_BRAND).toEqual({
+      strong: tokenValue('color-brand-strong'),
+      hover: tokenValue('color-brand-hover'),
+      tint: tokenValue('color-brand-tint'),
+    });
+  });
+
+  it.each([
+    ['welcome', getWelcomeEmailHtml('Ada', 'https://vellum.test/dashboard')],
+    ['support ticket', getSupportTicketEmailHtml('Ada', 'T-1', 'https://vellum.test/dashboard')],
+  ])('the %s email is written in them', (_name, html) => {
+    expect(html).toContain(`background: ${EMAIL_BRAND.strong};`);
+    expect(html).not.toContain('EMAIL_BRAND');
   });
 });

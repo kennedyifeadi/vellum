@@ -114,7 +114,7 @@ export default function HelpPage() {
         <p className="text-[#6b7280] mt-2 text-sm">Find answers, learn about Vellum, or get in touch with our team.</p>
         
         <form onSubmit={handleSearchTrigger} className="max-w-2xl mx-auto mt-8 relative group">
-          <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-[#9ca3af] group-focus-within:text-[#6366f1] transition-colors">
+          <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none text-[#9ca3af] group-focus-within:text-brand-strong transition-colors">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </div>
           <input 
@@ -122,21 +122,21 @@ export default function HelpPage() {
             placeholder="Search for help topics..." 
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-14 pl-12 pr-32 bg-[#f8fafc] border border-[#eaedf3] rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-[#6366f1]/20 focus:border-[#6366f1] transition-all"
+            className="w-full h-14 pl-12 pr-32 bg-[#f8fafc] border border-[#eaedf3] rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-focus-ring/20 focus:border-focus-ring transition-all"
           />
           <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
             {search && (
               <button 
                 type="button"
                 onClick={() => {setSearch(''); setActiveSearchTerm('');}}
-                className="p-2 text-[#9ca3af] hover:text-[#6366f1] transition-colors"
+                className="p-2 text-[#9ca3af] hover:text-brand-strong transition-colors"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             )}
             <button 
               type="submit"
-              className="h-10 px-6 bg-brand-strong text-on-brand text-xs font-bold rounded-lg hover:bg-brand-hover transition-all shadow-md shadow-indigo-500/10"
+              className="h-10 px-6 bg-brand-strong text-on-brand text-xs font-bold rounded-lg hover:bg-brand-hover transition-all shadow-md shadow-brand-strong/10"
             >
               Search
             </button>
@@ -153,7 +153,7 @@ export default function HelpPage() {
               {selectedCategory && (
                 <button 
                   onClick={() => setSelectedCategory(null)}
-                  className="text-[10px] font-bold text-[#6366f1] hover:underline flex items-center gap-1"
+                  className="text-[10px] font-bold text-brand-strong hover:underline flex items-center gap-1"
                 >
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                   Clear filter
@@ -170,13 +170,13 @@ export default function HelpPage() {
                   onClick={() => handleTopicClick(cat.id)}
                   className={`bg-white border p-6 rounded-2xl text-left transition-all group relative overflow-hidden ${
                     isActive 
-                      ? 'border-[#6366f1] shadow-lg shadow-indigo-500/10 ring-1 ring-[#6366f1]' 
-                      : 'border-[#eaedf2] hover:border-[#6366f1] hover:shadow-md'
+                      ? 'border-brand-strong shadow-lg shadow-brand-strong/10 ring-1 ring-brand-strong' 
+                      : 'border-[#eaedf2] hover:border-brand-strong hover:shadow-md'
                   }`}
                 >
                   {isActive && (
                     <div className="absolute top-0 right-0 p-2">
-                       <div className="w-2 h-2 rounded-full bg-[#6366f1]"></div>
+                       <div className="w-2 h-2 rounded-full bg-brand-strong"></div>
                     </div>
                   )}
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 ${cat.color} group-hover:scale-110 transition-transform`}>
@@ -210,7 +210,7 @@ export default function HelpPage() {
             <div className="space-y-3">
               {filteredFaqs.length > 0 ? (
                 filteredFaqs.map((faq, idx) => (
-                  <div key={idx} className="bg-white border border-[#eaedf3] rounded-2xl overflow-hidden transition-all hover:border-[#c7d2fe]">
+                  <div key={idx} className="bg-white border border-[#eaedf3] rounded-2xl overflow-hidden transition-all hover:border-brand-strong/30">
                     <button 
                       onClick={() => setExpandedFaq(expandedFaq === idx ? null : idx)}
                       className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#fafbff] transition-colors"
@@ -234,15 +234,15 @@ export default function HelpPage() {
                   <p className="text-xs text-[#6b7280] mt-1 max-w-60 mx-auto">We couldn&apos;t find any FAQs matching your search. Try adjusting your terms or category.</p>
                   <button 
                     onClick={() => {setSearch(''); setSelectedCategory(null);}}
-                    className="mt-4 text-xs font-bold text-[#6366f1] hover:underline"
+                    className="mt-4 text-xs font-bold text-brand-strong hover:underline"
                   >
                     Clear all filters
                   </button>
                 </div>
               )}
             </div>
-            <div className="bg-linear-to-br from-indigo-50/80 to-blue-50/40 rounded-2xl p-6 border border-indigo-100/50">
-              <p className="text-xs font-medium text-[#4f46e5]/80 text-center italic leading-relaxed">
+            <div className="bg-linear-to-br from-brand-tint/80 to-blue-50/40 rounded-2xl p-6 border border-brand-tint-strong/50">
+              <p className="text-xs font-medium text-brand-strong text-center italic leading-relaxed">
                 &quot;Finding answers should be as easy as processing a document. We&apos;re here to help.&quot;
               </p>
             </div>
@@ -266,7 +266,7 @@ export default function HelpPage() {
                     value={formData.subject}
                     onChange={(e) => setFormData({...formData, subject: e.target.value})}
                     placeholder="Brief summary of your issue"
-                    className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-[#f8fafc] text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1] focus:border-[#6366f1] transition-all"
+                    className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-[#f8fafc] text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring focus:border-focus-ring transition-all"
                   />
                 </div>
 
@@ -276,7 +276,7 @@ export default function HelpPage() {
                     required
                     value={formData.category}
                     onChange={(e) => setFormData({...formData, category: e.target.value})}
-                    className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-[#f8fafc] text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1] focus:border-[#6366f1] transition-all appearance-none"
+                    className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-[#f8fafc] text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring focus:border-focus-ring transition-all appearance-none"
                   >
                     <option value="general">General Inquiry</option>
                     <option value="technical">Technical Issue</option>
@@ -294,14 +294,14 @@ export default function HelpPage() {
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
                     placeholder="Tell us more about what's going on..."
                     rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-[#eaedf3] bg-[#f8fafc] text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1] focus:border-[#6366f1] transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[#eaedf3] bg-[#f8fafc] text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring focus:border-focus-ring transition-all resize-none"
                   ></textarea>
                 </div>
 
                 <button 
                   type="submit"
                   disabled={formLoading}
-                  className="w-full h-11 bg-brand-strong text-on-brand text-xs font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#6366f1]/20"
+                  className="w-full h-11 bg-brand-strong text-on-brand text-xs font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-brand-strong/20"
                 >
                   {formLoading ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : null}
                   Send Message

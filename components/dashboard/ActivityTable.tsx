@@ -56,7 +56,7 @@ export default function ActivityTable() {
             </div>
             <h3 className="text-sm font-semibold text-[#111827] mb-1">No recent activity</h3>
             <p className="text-xs text-[#6b7280] max-w-sm mb-4">You haven&apos;t processed any files yet. Go to the tools library to start converting or merging documents.</p>
-            <Link href="/dashboard/library" className="h-8 px-4 bg-brand-strong text-on-brand text-xs font-medium rounded-lg shadow-sm shadow-[#6366f1]/20 hover:bg-brand-hover flex items-center gap-1 transition-colors">
+            <Link href="/dashboard/library" className="h-8 px-4 bg-brand-strong text-on-brand text-xs font-medium rounded-lg shadow-sm shadow-brand-strong/20 hover:bg-brand-hover flex items-center gap-1 transition-colors">
               Go to Tools Library
             </Link>
           </div>
@@ -87,7 +87,7 @@ export default function ActivityTable() {
                   </div>
                   <div className="w-[15%] text-[#9ca3af] text-[11px] font-medium capitalize pr-2">{getRelativeTime(row.createdAt, now)}</div>
                   <div className="w-[10%] flex justify-end gap-3 text-[#111827] font-semibold items-center">
-                    <DownloadAction outputUrl={row.outputUrl} className="text-[#6366f1] hover:text-[#4f46e5] transition-colors">
+                    <DownloadAction outputUrl={row.outputUrl} className="text-brand-strong hover:text-brand-hover transition-colors">
                       Download
                     </DownloadAction>
                     <button onClick={() => handleDelete(row._id)} className="p-1.5 text-[#9ca3af] hover:bg-[#fee2e2] hover:text-[#ef4444] rounded-md transition-colors" title="Delete">
@@ -100,7 +100,7 @@ export default function ActivityTable() {
             
             <div className="bg-[#f8fafc] h-10 px-4 flex justify-between items-center border-t border-[#eaedf3] text-[11px] text-[#6b7280]">
               <span>Showing {tableData.length} of {recentActivity.length} recent files</span>
-              <Link href="/dashboard/recent" className="flex items-center gap-1 hover:text-[#6366f1] transition-colors font-semibold">
+              <Link href="/dashboard/recent" className="flex items-center gap-1 hover:text-brand-strong transition-colors font-semibold">
                  View All History
                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/></svg>
               </Link>

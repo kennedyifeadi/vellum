@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: 'Vellum',
     start_url: '/',
     display: 'standalone',
-    theme_color: '#4f46e5',
+    theme_color: '#3858fb',
     background_color: '#ffffff',
     icons: [
       { src: '/brand/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

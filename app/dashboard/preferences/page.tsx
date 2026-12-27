@@ -34,7 +34,7 @@ export default function PreferencesPage() {
       default:
         return (
           <div className="flex flex-col items-center justify-center h-full py-20 text-center animate-in fade-in zoom-in-95 duration-500">
-            <div className="w-20 h-20 rounded-full bg-indigo-50 flex items-center justify-center text-[#6366f1] mb-4">
+            <div className="w-20 h-20 rounded-full bg-brand-tint flex items-center justify-center text-brand-strong mb-4">
               <svg className="w-10 h-10" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
             </div>
             <h3 className="text-base font-bold text-[#111827]">Coming Soon</h3>
@@ -61,7 +61,7 @@ export default function PreferencesPage() {
           </div>
 
           {/* Upgrade Card — hidden on mobile to save space */}
-          <div className="hidden md:block bg-brand-strong rounded-2xl p-5 text-on-brand shadow-xl shadow-[#6366f1]/20 group relative overflow-hidden">
+          <div className="hidden md:block bg-brand-strong rounded-2xl p-5 text-on-brand shadow-xl shadow-brand-strong/20 group relative overflow-hidden">
             <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:bg-white/20 transition-all duration-500" />
             <div className="relative z-10">
               <div className="flex items-center justify-between mb-3">
@@ -71,7 +71,7 @@ export default function PreferencesPage() {
               <p className="text-[13px] font-medium leading-relaxed opacity-90 mb-4">You are currently using the basic tier. Upgrade to unlock premium features.</p>
               <Link 
                 href="/pricing"
-                className="w-full h-10 bg-white text-[#6366f1] text-[13px] font-bold rounded-xl flex items-center justify-center hover:bg-white/90 transition-all shadow-sm"
+                className="w-full h-10 bg-white text-brand-strong text-[13px] font-bold rounded-xl flex items-center justify-center hover:bg-white/90 transition-all shadow-sm"
               >
                 Upgrade to Pro →
               </Link>

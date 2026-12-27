@@ -101,7 +101,7 @@ export default function ToolsLibrary() {
         <div className="flex items-center gap-1">
           <button 
             onClick={() => setViewMode('grid')}
-            className={`p-1.5 rounded-lg ${viewMode === 'grid' ? 'bg-[#eef2ff] text-[#4f46e5]' : 'text-[#6b7280] hover:bg-[#f3f4f6]'}`}
+            className={`p-1.5 rounded-lg ${viewMode === 'grid' ? 'bg-brand-tint text-brand-strong' : 'text-[#6b7280] hover:bg-[#f3f4f6]'}`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z M14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z M4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z M14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -109,7 +109,7 @@ export default function ToolsLibrary() {
           </button>
           <button 
             onClick={() => setViewMode('list')}
-            className={`p-1.5 rounded-lg ${viewMode === 'list' ? 'bg-[#eef2ff] text-[#4f46e5]' : 'text-[#6b7280] hover:bg-[#f3f4f6]'}`}
+            className={`p-1.5 rounded-lg ${viewMode === 'list' ? 'bg-brand-tint text-brand-strong' : 'text-[#6b7280] hover:bg-[#f3f4f6]'}`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -126,7 +126,7 @@ export default function ToolsLibrary() {
             onClick={() => handleToolClick(tool.id)}
             className={`bg-white border border-[#eaedf3] rounded-2xl p-5 flex ${
               viewMode === 'grid' ? 'flex-col items-start' : 'items-center gap-4'
-            } gap-4 hover:border-[#6366f1]/30 text-left transition-all cursor-pointer shadow-[0_1px_4px_rgba(0,0,0,0.01)] relative group`}
+            } gap-4 hover:border-brand-strong/30 text-left transition-all cursor-pointer shadow-[0_1px_4px_rgba(0,0,0,0.01)] relative group`}
           >
             {/* Star Icon */}
             <div

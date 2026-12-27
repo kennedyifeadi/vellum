@@ -53,7 +53,7 @@ export default function QuickTools() {
     <div className="mt-8">
       <div className="flex justify-between items-center mb-4">
         <p className="font-bold text-[15px] text-[#111827]">Quick Tools</p>
-        <Link href="/dashboard/library" className="text-xs font-medium text-[#6366f1] hover:underline flex items-center gap-1">
+        <Link href="/dashboard/library" className="text-xs font-medium text-brand-strong hover:underline flex items-center gap-1">
           View All &rarr;
         </Link>
       </div>
@@ -64,7 +64,7 @@ export default function QuickTools() {
             key={tool.id}
             onClick={() => handleToolClick(tool.id)}
             whileHover={{ y: -4, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
-            className="bg-white border border-[#edf1f7] rounded-xl p-4 flex flex-col items-start gap-2 hover:border-[#e0e7ff] text-left transition-all cursor-pointer shadow-[0_1px_4px_rgba(0,0,0,0.01)]"
+            className="bg-white border border-[#edf1f7] rounded-xl p-4 flex flex-col items-start gap-2 hover:border-brand-tint-strong text-left transition-all cursor-pointer shadow-[0_1px_4px_rgba(0,0,0,0.01)]"
           >
             <ToolIcon 
               toolName={tool.title} 

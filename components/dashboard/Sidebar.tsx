@@ -85,7 +85,7 @@ export default function Sidebar({
               onClick={onLinkClick}
               className={`w-full h-10 px-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-[#eef2ff] text-[#4f46e5]"
+                  ? "bg-brand-tint text-brand-strong"
                   : "text-[#4b5563] hover:bg-[#f3f4f6]"
               }`}
             >
@@ -119,7 +119,7 @@ export default function Sidebar({
               onClick={onLinkClick}
               className={`w-full h-10 px-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-[#eef2ff] text-[#4f46e5]"
+                  ? "bg-brand-tint text-brand-strong"
                   : "text-[#4b5563] hover:bg-[#f3f4f6]"
               }`}
             >
@@ -145,7 +145,7 @@ export default function Sidebar({
       {/* Profile / Logout */}
       <div className="border-t border-[#eaedf3] pt-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-[#f3f4ff] flex items-center justify-center font-bold text-[#4f46e5] border border-[#e0e7ff] overflow-hidden relative shrink-0">
+          <div className="w-9 h-9 rounded-full bg-brand-tint flex items-center justify-center font-bold text-brand-strong border border-brand-tint-strong overflow-hidden relative shrink-0">
             {user?.image ? (
               <Image
                 src={user.image}
@@ -204,7 +204,7 @@ export default function Sidebar({
             {menuItems.map((item) => {
               const isActive = pathname === item.href;
               return (
-                <Link key={item.id} href={item.href} className={`w-full h-10 px-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${isActive ? "bg-[#eef2ff] text-[#4f46e5]" : "text-[#4b5563] hover:bg-[#f3f4f6]"}`}>
+                <Link key={item.id} href={item.href} className={`w-full h-10 px-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${isActive ? "bg-brand-tint text-brand-strong" : "text-[#4b5563] hover:bg-[#f3f4f6]"}`}>
                   <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
                   </svg>
@@ -216,7 +216,7 @@ export default function Sidebar({
             {settingsItems.map((item) => {
               const isActive = pathname === item.href;
               return (
-                <Link key={item.id} href={item.href} className={`w-full h-10 px-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${isActive ? "bg-[#eef2ff] text-[#4f46e5]" : "text-[#4b5563] hover:bg-[#f3f4f6]"}`}>
+                <Link key={item.id} href={item.href} className={`w-full h-10 px-3 rounded-xl flex items-center gap-3 text-sm font-medium transition-colors ${isActive ? "bg-brand-tint text-brand-strong" : "text-[#4b5563] hover:bg-[#f3f4f6]"}`}>
                   <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
                   </svg>
@@ -230,7 +230,7 @@ export default function Sidebar({
         {/* Bottom: profile card — pinned by justify-between */}
         <div className="border-t border-[#eaedf3] pt-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#f3f4ff] flex items-center justify-center font-bold text-[#4f46e5] border border-[#e0e7ff] overflow-hidden relative shrink-0">
+            <div className="w-9 h-9 rounded-full bg-brand-tint flex items-center justify-center font-bold text-brand-strong border border-brand-tint-strong overflow-hidden relative shrink-0">
               {user?.image ? (
                 <Image src={user.image} alt="Profile" fill className="object-cover" sizes="36px" />
               ) : (

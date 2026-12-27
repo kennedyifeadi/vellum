@@ -22,7 +22,7 @@ function stateOf(index: number, current: number): StepState {
 
 const LINE_COLOUR: Record<StepState, string> = {
   upcoming: 'border-border',
-  current: 'border-brand',
+  current: 'border-brand-strong',
   passed: 'border-ink',
 };
 

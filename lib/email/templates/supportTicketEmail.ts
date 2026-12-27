@@ -1,3 +1,4 @@
+import { EMAIL_BRAND } from '@/lib/email/brand-colours';
 import { escapeHtml } from '@/lib/email/escape-html';
 
 export const getSupportTicketEmailHtml = (name: string, ticketId: string, dashboardUrl: string) => `
@@ -25,7 +26,7 @@ export const getSupportTicketEmailHtml = (name: string, ticketId: string, dashbo
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
         .header {
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            background: linear-gradient(135deg, ${EMAIL_BRAND.hover} 0%, ${EMAIL_BRAND.strong} 100%);
             padding: 40px;
             text-align: center;
         }
@@ -47,8 +48,8 @@ export const getSupportTicketEmailHtml = (name: string, ticketId: string, dashbo
             margin-bottom: 16px;
         }
         .ticket-info {
-            background-color: #f3f4ff;
-            border-left: 4px solid #6366f1;
+            background-color: ${EMAIL_BRAND.tint};
+            border-left: 4px solid ${EMAIL_BRAND.strong};
             padding: 20px;
             margin: 24px 0;
             border-radius: 0 8px 8px 0;
@@ -65,7 +66,7 @@ export const getSupportTicketEmailHtml = (name: string, ticketId: string, dashbo
         }
         .cta-button {
             display: block;
-            background: #6366f1;
+            background: ${EMAIL_BRAND.strong};
             color: #ffffff !important;
             padding: 16px 32px;
             border-radius: 12px;
