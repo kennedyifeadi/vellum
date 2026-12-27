@@ -1,6 +1,13 @@
 import { HOME_SCENES, locate, type SceneName } from '@/lib/home-story/scenes';
 import { mixStages, shownPicture, stagePose, storyView, unrollHero, type SheetPose, type StagePose } from '@/lib/home-story/poses';
-import { SEARCHED_LINES, STORY_WORDS, searchPose, wordPose, type WordScene } from '@/lib/home-story/words';
+import {
+  SEARCHED_LINES,
+  searchPose,
+  steppedFontWidth,
+  STORY_WORDS,
+  type WordScene,
+  wordPose,
+} from '@/lib/home-story/words';
 
 const SCREENS = { desktop: [1440, 900], tablet: [820, 1180], phone: [390, 844], landscapePhone: [844, 390] } as const;
 const VIEWS = Object.entries(SCREENS).map(([name, [width, height]]) => ({
@@ -208,5 +215,32 @@ describe('the searched page', () => {
   it('types the whole term before anything is found', () => {
     expect(search(0).typed).toBe('d');
     expect(search(0.36)).toMatchObject({ typed: 'deposit', found: 0, shown: 1 });
+  });
+});
+
+describe('the font width the squeezed word is drawn in', () => {
+  const measured = { narrowest: 1052, normal: 1573, widest: 1778 };
+
+  it('is exact, with no stretch, at both ends', () => {
+    expect(steppedFontWidth(125, measured)).toEqual({ fontWidth: 125, scaleX: 1 });
+    expect(steppedFontWidth(75, measured)).toEqual({ fontWidth: 75, scaleX: 1 });
+  });
+
+  it('takes few enough values to draw smoothly', () => {
+    const drawn = new Set<number>();
+    for (let width = 75; width <= 125; width += 0.1) drawn.add(steppedFontWidth(width, measured).fontWidth);
+    expect(drawn.size).toBe(11);
+  });
+
+  it('never stretches the letters enough to notice', () => {
+    for (let width = 75; width <= 125; width += 0.1) {
+      expect(Math.abs(steppedFontWidth(width, measured).scaleX - 1)).toBeLessThan(0.05);
+    }
+  });
+
+  it('matches the widths the browser gives between the measured ones', () => {
+    const { scaleX } = steppedFontWidth(87.4, measured);
+    const drawnAt85 = 1052 + (1573 - 1052) * 0.4;
+    expect(drawnAt85 * scaleX).toBeCloseTo(1052 + (1573 - 1052) * (12.4 / 25));
   });
 });

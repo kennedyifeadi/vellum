@@ -20,6 +20,9 @@ export type WordScene = keyof typeof STORY_WORDS;
 // The font's width axis, in percent: Compress starts at its widest and ends at its narrowest.
 export const WIDEST = 125;
 export const NARROWEST = 75;
+/** The font width at which the typeface starts to narrow faster. */
+export const NORMAL = 100;
+const FONT_WIDTH_STEP = 5;
 
 export interface WordView {
   width: number;
@@ -92,6 +95,28 @@ export function wordPose(scene: WordScene, progress: number, view: WordView, wid
 
 /** The right edge of the squeezed "Compress", which the sheet comes to rest beside. */
 export const squeezedWordRight = (width: number, wordWidth: number) => width * COMPRESS_INSET + wordWidth;
+
+/** How wide the squeezed word is, in pixels, at the three font widths it was measured at. */
+export interface MeasuredWidths {
+  narrowest: number;
+  normal: number;
+  widest: number;
+}
+
+function widthAt(fontWidth: number, { narrowest, normal, widest }: MeasuredWidths): number {
+  return fontWidth < NORMAL
+    ? mix(narrowest, normal, progressBetween(fontWidth, NARROWEST, NORMAL))
+    : mix(normal, widest, progressBetween(fontWidth, NORMAL, WIDEST));
+}
+
+/**
+ * The nearest font width to draw the word in, and the stretch that makes up the difference.
+ * Each new font width redraws every letter, too slow to do at this size on every frame.
+ */
+export function steppedFontWidth(fontWidth: number, measured: MeasuredWidths): { fontWidth: number; scaleX: number } {
+  const step = Math.round(fontWidth / FONT_WIDTH_STEP) * FONT_WIDTH_STEP;
+  return { fontWidth: step, scaleX: widthAt(fontWidth, measured) / widthAt(step, measured) };
+}
 
 export const SEARCH_TERM = 'deposit';
 

@@ -9,7 +9,7 @@ import { playHomeStory } from '@/components/marketing/home/homeStoryPlayer';
 const WORD_SIZES: Record<WordScene, string> = {
   merge: 'text-[34vw] min-[821px]:text-[27vw]',
   split: 'text-[39vw] min-[821px]:text-[30vw]',
-  compress: 'text-[23vw] tracking-[-0.045em] min-[821px]:text-[23.6vw]',
+  compress: 'text-[23vw] *:origin-left tracking-[-0.045em] min-[821px]:text-[23.6vw]',
   image: 'text-[27vw] min-[821px]:text-[21vw]',
   video: 'text-[36vw] min-[821px]:text-[30vw]',
   convert: 'text-[32vw] min-[821px]:text-[30vw]',

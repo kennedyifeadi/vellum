@@ -29,8 +29,8 @@ type Place = 'top-left' | 'bottom-left' | 'bottom-right';
 const AT_BOTTOM = 'bottom-[clamp(26px,6vh,60px)] left-(--home-edge) max-w-[86vw]';
 const PLACES: Record<Place, string> = {
   'top-left': `${AT_BOTTOM} min-[821px]:top-[clamp(96px,15vh,150px)] min-[821px]:bottom-auto min-[821px]:max-w-[min(300px,19.5vw)]`,
-  'bottom-left': `${AT_BOTTOM} min-[821px]:max-w-[430px]`,
-  'bottom-right': `${AT_BOTTOM} min-[821px]:right-(--home-edge) min-[821px]:left-auto min-[821px]:max-w-[430px]`,
+  'bottom-left': `${AT_BOTTOM} min-[821px]:max-w-[min(430px,30vw)]`,
+  'bottom-right': `${AT_BOTTOM} min-[821px]:right-(--home-edge) min-[821px]:left-auto min-[821px]:max-w-[min(430px,30vw)]`,
 };
 const IN_PLACE = 'absolute stageless:static stageless:mt-8 stageless:max-w-[640px]';
 
@@ -171,7 +171,7 @@ function FindScene() {
   const { title, text, tools } = HOME_TOOLS.find;
   return (
     <Scene name="find" title={title}>
-      <div className="absolute bottom-[clamp(26px,7vh,70px)] left-1/2 w-[min(740px,calc(100vw-2*var(--home-edge)))] -translate-x-1/2 rounded-[18px] border border-border-strong bg-surface px-[22px] pt-4 pb-2.5 stageless:static stageless:mt-8 stageless:translate-x-0">
+      <div className="absolute bottom-[clamp(26px,7vh,70px)] left-1/2 w-[min(780px,calc(100vw-2*var(--home-edge)))] -translate-x-1/2 rounded-[18px] border border-border-strong bg-surface px-[22px] pt-4 pb-2.5 stageless:static stageless:mt-8 stageless:translate-x-0">
         <div aria-hidden="true" className="flex items-center gap-3.5 border-b border-border pb-3 text-[21px] tracking-[-0.02em] text-ink min-[821px]:text-[26px]">
           <svg viewBox="0 0 24 24" className="w-6 flex-none" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
             <circle cx="10.5" cy="10.5" r="6.5" />
@@ -201,7 +201,7 @@ function LockScene() {
         <p>{text}</p>
         <ToolLinks tools={tools} tone={ON_BLUE} />
       </div>
-      <p className="absolute right-(--home-edge) bottom-[clamp(38px,calc(6vh+12px),72px)] max-w-[280px] text-lg leading-[1.28] font-medium max-[820px]:hidden stageless:static stageless:mt-4 stageless:block">
+      <p className="absolute right-(--home-edge) bottom-[clamp(38px,calc(6vh+12px),72px)] max-w-[280px] text-lg leading-[1.28] font-medium hidden min-[821px]:block stageless:static stageless:mt-4 stageless:block">
         {HOME_LOCK_NOTE}
       </p>
     </Scene>

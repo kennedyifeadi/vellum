@@ -1,7 +1,19 @@
 import { mix } from '@/lib/home-story/motion';
 import { LOCK_GROUND_FROM, stagePose, storyView, unrollHero, type StagePose, type StoryView } from '@/lib/home-story/poses';
 import { locate, type StoryPosition } from '@/lib/home-story/scenes';
-import { NARROWEST, SEARCHED_LINES, searchPose, squeezedWordRight, wordPose, type PartPose, type WordScene } from '@/lib/home-story/words';
+import {
+  NARROWEST,
+  NORMAL,
+  SEARCHED_LINES,
+  searchPose,
+  squeezedWordRight,
+  steppedFontWidth,
+  WIDEST,
+  wordPose,
+  type MeasuredWidths,
+  type PartPose,
+  type WordScene,
+} from '@/lib/home-story/words';
 import type { PaperStage } from '@/components/marketing/home/paperStage';
 
 const UNROLL_SECONDS = 1.7;
@@ -81,6 +93,7 @@ export function playHomeStory({ story, stage }: HomeStoryElements, reducedMotion
   let height = 1;
   let storyTop = 0;
   let view: StoryView = storyView(1, 1);
+  let squeezedWidths: MeasuredWidths = { narrowest: 1, normal: 1, widest: 1 };
   let matchCentres: number[] = [];
   let lineHeight = 0;
 
@@ -100,10 +113,14 @@ export function playHomeStory({ story, stage }: HomeStoryElements, reducedMotion
     storyTop = story.getBoundingClientRect().top + window.scrollY;
     words.forEach((word) => (word.widths = word.parts.map((part) => part.offsetWidth)));
     const [word] = squeezed.parts;
-    word.style.fontVariationSettings = fontWidth(NARROWEST);
+    const widthOf = (percent: number) => {
+      word.style.fontVariationSettings = fontWidth(percent);
+      return word.offsetWidth;
+    };
+    squeezedWidths = { widest: widthOf(WIDEST), normal: widthOf(NORMAL), narrowest: widthOf(NARROWEST) };
     const stageUnit = height / 10;
     view = storyView(width, height, {
-      right: (squeezedWordRight(width, word.offsetWidth) - width / 2) / stageUnit,
+      right: (squeezedWordRight(width, squeezedWidths.narrowest) - width / 2) / stageUnit,
       height: word.offsetHeight / stageUnit,
     });
     matchCentres = matches.map((match) => match.offsetLeft + match.offsetWidth / 2);
@@ -122,9 +139,15 @@ export function playHomeStory({ story, stage }: HomeStoryElements, reducedMotion
       const screens = isHere ? -position.handover : 1 - position.handover;
       element.style.transform = `translate3d(0, ${screens * height * WORD_TRAVEL}px, 0)`;
       wordPose(scene, isHere ? position.progress : 0, wordView, widths, facing).forEach((part, i) => {
-        parts[i].style.transform = partTransform(part);
-        parts[i].style.opacity = String(part.opacity ?? 1);
-        if (part.fontWidth !== undefined) parts[i].style.fontVariationSettings = fontWidth(part.fontWidth);
+        const { style } = parts[i];
+        style.opacity = String(part.opacity ?? 1);
+        if (part.fontWidth === undefined) {
+          style.transform = partTransform(part);
+          return;
+        }
+        const drawn = steppedFontWidth(part.fontWidth, squeezedWidths);
+        style.fontVariationSettings = fontWidth(drawn.fontWidth);
+        style.transform = partTransform({ ...part, scaleX: drawn.scaleX });
       });
     }
   }
