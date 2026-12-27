@@ -1,5 +1,14 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+/* The home page without its 3D stage: scripts are off, or the browser has no WebGL. */
+@custom-variant stageless {
+  @media (scripting: none) {
+    @slot;
+  }
+  [data-stage='off'] & {
+    @slot;
+  }
+}
 
 /*
   Vellum design tokens (project/tokens.json of the "blend" design system).
@@ -17,14 +26,12 @@
   --color-ink-muted: #6b7280;
   --color-ink-disabled: #9ca3af;
   --color-brand: #6366f1;
-  /* What the site renders today (Tailwind indigo-600/700), not the design system's
-     #4f46e5/#4338ca, until the owner approves the colour change. */
-  --color-brand-strong: var(--color-indigo-600);
-  --color-brand-hover: var(--color-indigo-700);
+  --color-brand-strong: #3858fb;
+  --color-brand-hover: #304cd8;
   --color-on-brand: #ffffff;
   --color-brand-tint: #eef2ff;
   --color-brand-tint-strong: #e0e7ff;
-  --color-focus-ring: #4f46e5;
+  --color-focus-ring: #3858fb;
   --color-cat-pdf: #ea580c;
   --color-cat-pdf-tint: #ffedd5;
   --color-cat-image: #2563eb;
@@ -57,7 +64,6 @@
 
   --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 1px 3px rgba(17, 24, 39, 0.06);
   --shadow-raised: 0 -8px 30px rgba(0, 0, 0, 0.12);
-  --shadow-cta: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
 }
 
 
