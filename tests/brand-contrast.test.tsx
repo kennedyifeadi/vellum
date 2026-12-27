@@ -69,16 +69,15 @@ function sourceFiles(dir: string): string[] {
   return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
     const relative = path.join(dir, entry.name);
     if (entry.isDirectory()) return sourceFiles(relative);
-    return /\.(tsx?|css)$/.test(entry.name) ? [relative] : [];
+    return /\.(tsx?|css|svg)$/.test(entry.name) ? [relative] : [];
   });
 }
 
 const OLD_INDIGO = /#(?:6366f1|4f46e5|4338ca|818cf8|c7d2fe)\b|\b99, ?102, ?241\b|\bindigo-\d+/i;
 
-// These are not the brand colour in use: Help's Storage tile has a colour of its own among its
-// neighbours, and the manifest's colour matches the app icon.
+// Help's Storage tile has a colour of its own among its neighbours.
 const isAllowed = (file: string, line: string) =>
-  (file.endsWith(path.join('help', 'page.tsx')) && line.includes("id: 'storage'")) || file.endsWith('manifest.ts');
+  file.endsWith(path.join('help', 'page.tsx')) && line.includes("id: 'storage'");
 
 describe('filled brand buttons', () => {
   it.each(['color-brand-strong', 'color-brand-hover'])('%s meets AA for on-brand text', (fill) => {
@@ -102,8 +101,8 @@ describe('brand text', () => {
 });
 
 describe('the old indigo', () => {
-  it('is written nowhere in the site or its emails', () => {
-    const leftovers = ['app', 'components', 'lib'].flatMap(sourceFiles).flatMap((file) =>
+  it('is written nowhere in the site, its emails or its icons', () => {
+    const leftovers = ['app', 'components', 'lib', 'public/brand'].flatMap(sourceFiles).flatMap((file) =>
       read(file)
         .split('\n')
         .filter((line) => OLD_INDIGO.test(line) && !isAllowed(file, line))
