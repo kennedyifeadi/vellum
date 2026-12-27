@@ -137,7 +137,7 @@ export default function RecentFilesPage() {
                   <div className="hidden md:flex h-16 px-6 items-center">
                     <div className="w-[40%] pr-4 font-bold flex items-center gap-3 text-[#111827] text-xs">
                       <ToolIcon toolName={file.toolUsed} />
-                      <span className="truncate group-hover:text-[#6366f1] transition-colors">{file.fileName}</span>
+                      <span className="truncate group-hover:text-brand-strong transition-colors">{file.fileName}</span>
                     </div>
                     <div className="w-[20%] text-[#6b7280] text-[11px] font-medium truncate pr-4">{file.toolUsed}</div>
                     <div className="w-[15%]">
@@ -147,7 +147,7 @@ export default function RecentFilesPage() {
                     </div>
                     <div className="w-[15%] text-[#9ca3af] text-[11px] font-semibold">{getRelativeTime(file.createdAt, now)}</div>
                     <div className="w-[10%] flex justify-end gap-3 items-center">
-                      <DownloadAction outputUrl={file.outputUrl} className="p-2 text-[#6b7280] hover:text-[#6366f1] hover:bg-white rounded-lg border border-transparent hover:border-[#eaedf3] transition-all" title="Download">
+                      <DownloadAction outputUrl={file.outputUrl} className="p-2 text-[#6b7280] hover:text-brand-strong hover:bg-white rounded-lg border border-transparent hover:border-[#eaedf3] transition-all" title="Download">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                       </DownloadAction>
                       <button onClick={() => handleDelete(file._id)} className="p-2 text-[#9ca3af] hover:text-red-500 hover:bg-red-50 rounded-lg border border-transparent hover:border-red-100 transition-all" title="Delete">
@@ -171,7 +171,7 @@ export default function RecentFilesPage() {
                       </div>
                     </div>
                     <div className="flex gap-2 shrink-0">
-                      <DownloadAction outputUrl={file.outputUrl} className="p-1.5 text-[#6b7280] hover:text-[#6366f1] rounded-lg transition-colors">
+                      <DownloadAction outputUrl={file.outputUrl} className="p-1.5 text-[#6b7280] hover:text-brand-strong rounded-lg transition-colors">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                       </DownloadAction>
                       <button onClick={() => handleDelete(file._id)} className="p-1.5 text-[#9ca3af] hover:text-red-500 rounded-lg transition-colors">
@@ -200,7 +200,7 @@ export default function RecentFilesPage() {
                     key={i}
                     onClick={() => setPage(i + 1)}
                     className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
-                      page === i + 1 ? 'bg-brand-strong text-on-brand shadow-md shadow-[#6366f1]/20' : 'text-[#6b7280] hover:bg-[#f0f9ff] hover:text-[#6366f1]'
+                      page === i + 1 ? 'bg-brand-strong text-on-brand shadow-md shadow-brand-strong/20' : 'text-[#6b7280] hover:bg-[#f0f9ff] hover:text-brand-strong'
                     }`}
                   >
                     {i + 1}

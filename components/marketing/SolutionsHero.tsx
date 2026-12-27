@@ -122,7 +122,7 @@ function DropZone({ inputRef, onFile }: DropZoneProps) {
       onDragLeave={onDragLeave}
       onDrop={onDrop}
       className={`flex min-h-[280px] cursor-pointer flex-col items-center justify-center gap-3 rounded-[28px] border-2 px-6 py-10 transition-colors focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-focus-ring ${
-        dragging ? 'border-solid border-brand bg-brand-tint' : 'border-dashed border-brand/40 bg-surface-muted hover:border-brand/70'
+        dragging ? 'border-solid border-brand-strong bg-brand-tint' : 'border-dashed border-brand-strong/40 bg-surface-muted hover:border-brand-strong/70'
       }`}
     >
       <input
@@ -136,7 +136,7 @@ function DropZone({ inputRef, onFile }: DropZoneProps) {
           e.target.value = '';
         }}
       />
-      <svg aria-hidden="true" className="h-10 w-10 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" className="h-10 w-10 text-brand-strong" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 16V4" />
         <path d="M7 9l5-5 5 5" />
         <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" />

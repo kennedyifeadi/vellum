@@ -89,7 +89,7 @@ export function CodeInput({ value, onChange }: CodeInputProps) {
                 onPaste={(e) => handlePaste(e, index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
                 onFocus={(e) => e.target.select()}
-                className="w-full min-w-0 h-12 md:h-14 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-center text-lg md:text-xl font-bold text-[#111827] outline-none transition-all focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/10"
+                className="w-full min-w-0 h-12 md:h-14 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-center text-lg md:text-xl font-bold text-[#111827] outline-none transition-all focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/10"
               />
             ))}
           </div>

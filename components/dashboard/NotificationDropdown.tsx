@@ -67,7 +67,7 @@ export default function NotificationDropdown({ isOpen, onClose }: NotificationDr
         );
       default:
         return (
-          <div className="w-8 h-8 rounded-full bg-indigo-100/50 flex items-center justify-center text-indigo-600 shrink-0">
+          <div className="w-8 h-8 rounded-full bg-brand-tint-strong/50 flex items-center justify-center text-brand-strong shrink-0">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
         );
@@ -90,7 +90,7 @@ export default function NotificationDropdown({ isOpen, onClose }: NotificationDr
             {unreadCount > 0 && (
               <button 
                 onClick={markAllAsRead}
-                className="text-[11px] font-semibold cursor-pointer text-[#6366f1] hover:text-[#4f46e5] transition-colors"
+                className="text-[11px] font-semibold cursor-pointer text-brand-strong hover:text-brand-hover transition-colors"
               >
                 Mark all as read
               </button>
@@ -120,7 +120,7 @@ export default function NotificationDropdown({ isOpen, onClose }: NotificationDr
                     className={`p-4 flex gap-3 hover:bg-[#f8fafc] transition-colors group relative ${!n.isRead ? 'bg-[#f0f9ff]/50' : ''}`}
                   >
                     {!n.isRead && (
-                      <div className="absolute left-1 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#6366f1] rounded-full" />
+                      <div className="absolute left-1 top-1/2 -translate-y-1/2 w-1 h-8 bg-brand-strong rounded-full" />
                     )}
                     {getIcon(n.type)}
                     <div className="flex-1 min-w-0">

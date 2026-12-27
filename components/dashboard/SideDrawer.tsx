@@ -527,7 +527,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
   const currentToolInfo = ALL_TOOLS.find(t => t.id === selectedTool);
   const toolIconColors = currentToolInfo
     ? `${TOOL_CATEGORY_COLORS[currentToolInfo.category].well} ${TOOL_CATEGORY_COLORS[currentToolInfo.category].icon}`
-    : 'bg-[#eef2ff] text-[#6366f1]';
+    : 'bg-brand-tint text-brand-strong';
   const toolName = currentToolInfo?.title ?? 'This tool';
   const limitLabel = uploadLimitLabel(selectedTool, plan);
   const processLabel = isWaitingForSlot
@@ -559,7 +559,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                       setSplitOptions(prev => ({ ...prev, startPage: val }));
                     }
                   }}
-                  className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1]"
+                  className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring"
                 />
               </div>
               <div className="space-y-1">
@@ -578,7 +578,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                       setSplitOptions(prev => ({ ...prev, endPage: val }));
                     }
                   }}
-                  className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1]"
+                  className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring"
                 />
               </div>
             </div>
@@ -587,7 +587,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                 type="checkbox" 
                 checked={splitOptions.splitEvery}
                 onChange={(e) => setSplitOptions(prev => ({ ...prev, splitEvery: e.target.checked }))}
-                className="rounded border-[#eaedf3] text-[#111827] focus:ring-[#6366f1]"
+                className="rounded border-[#eaedf3] text-[#111827] focus:ring-focus-ring"
               />
               <span className="text-[11px] text-[#4b5563]">Split every page into separate PDF</span>
             </label>
@@ -604,7 +604,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                 placeholder={`At least ${MIN_LOCK_PASSWORD_LENGTH} characters`}
                 value={lockOptions.password}
                 onChange={(e) => setLockOptions(prev => ({ ...prev, password: e.target.value }))}
-                className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1]"
+                className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring"
               />
               {lockPasswordError && (
                 <p className="text-[10px] text-[#ef4444]">{lockPasswordError}</p>
@@ -617,7 +617,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                 placeholder="Repeat password"
                 value={lockOptions.confirmPassword}
                 onChange={(e) => setLockOptions(prev => ({ ...prev, confirmPassword: e.target.value }))}
-                className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1]"
+                className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring"
               />
             </div>
           </div>
@@ -633,7 +633,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                 placeholder="Word or phrase to find..."
                 value={findOptions.searchTerm}
                 onChange={(e) => setFindOptions(prev => ({ ...prev, searchTerm: e.target.value }))}
-                className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1]"
+                className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring"
               />
             </div>
           </div>
@@ -667,7 +667,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                   placeholder="https://example.com" 
                   value={htmlOptions.url} 
                   onChange={(e) => setHtmlOptions(prev => ({ ...prev, url: e.target.value }))} 
-                  className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#6366f1]" 
+                  className="w-full h-9 bg-white border border-[#eaedf3] rounded-lg px-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-focus-ring" 
                 />
               </div>
             )}
@@ -684,7 +684,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                   onClick={() => setCompressLevel(level)}
                   className={`h-9 rounded-lg text-[10px] font-bold uppercase transition-all border ${
                     compressLevel === level 
-                      ? 'bg-white border-[#6366f1] text-[#6366f1] shadow-sm' 
+                      ? 'bg-white border-brand-strong text-brand-strong shadow-sm' 
                       : 'bg-[#f1f5f9] border-transparent text-[#64748b] hover:bg-[#e2e8f0]'
                   }`}
                 >
@@ -710,7 +710,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                   onClick={() => setImageCompressLevel(level)}
                   className={`h-9 rounded-lg text-[10px] font-bold uppercase transition-all border ${
                     imageCompressLevel === level 
-                      ? 'bg-white border-[#6366f1] text-[#6366f1] shadow-sm' 
+                      ? 'bg-white border-brand-strong text-brand-strong shadow-sm' 
                       : 'bg-[#f1f5f9] border-transparent text-[#64748b] hover:bg-[#e2e8f0]'
                   }`}
                 >
@@ -1129,7 +1129,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
         <select
           value={selectedTool}
           onChange={(e) => setSelectedTool(e.target.value)}
-          className="w-full h-10 bg-white border border-[#eaedf3] rounded-xl pl-3 pr-8 text-xs text-[#1f2937] focus:outline-none focus:ring-1 focus:ring-[#6366f1] cursor-pointer appearance-none"
+          className="w-full h-10 bg-white border border-[#eaedf3] rounded-xl pl-3 pr-8 text-xs text-[#1f2937] focus:outline-none focus:ring-1 focus:ring-focus-ring cursor-pointer appearance-none"
         >
           <option value="" disabled>Choose a tool to perform...</option>
           {ALL_TOOLS.map((t) => (
@@ -1179,7 +1179,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
         <p className="text-[11px] font-bold text-[#4b5563] uppercase">Search Results ({findResults.matchCount})</p>
         <button
           onClick={() => setFindResults(null)}
-          className="text-[10px] text-[#6366f1] font-bold hover:underline"
+          className="text-[10px] text-brand-strong font-bold hover:underline"
         >
           Clear Results
         </button>
@@ -1187,9 +1187,9 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
       <div className="space-y-2 max-h-75 overflow-y-auto pr-2 custom-scrollbar">
         {findResults.matches.length > 0 ? (
           findResults.matches.map((match, idx) => (
-            <div key={idx} className="bg-[#f8fafc] border border-[#eaedf3] rounded-xl p-3 hover:border-[#6366f1]/30 transition-colors">
+            <div key={idx} className="bg-[#f8fafc] border border-[#eaedf3] rounded-xl p-3 hover:border-brand-strong/30 transition-colors">
               <div className="flex justify-between items-start mb-1">
-                <span className="text-[10px] font-bold text-[#6366f1] bg-[#6366f1]/5 px-2 py-0.5 rounded-full">Page {match.page}</span>
+                <span className="text-[10px] font-bold text-brand-strong bg-brand-strong/5 px-2 py-0.5 rounded-full">Page {match.page}</span>
               </div>
               <p className="text-[11px] text-[#4b5563] italic line-clamp-2 leading-relaxed">
                 {match.snippet}
@@ -1224,7 +1224,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
           !isProcessDisabled
             ? layout === 'mobile'
               ? 'bg-brand-strong text-on-brand hover:bg-brand-hover'
-              : 'bg-brand-strong text-on-brand hover:bg-brand-hover shadow-sm shadow-[#6366f1]/20'
+              : 'bg-brand-strong text-on-brand hover:bg-brand-hover shadow-sm shadow-brand-strong/20'
             : 'bg-[#f3f4f6] text-[#9ca3af] cursor-not-allowed'
         }`}
       >
@@ -1375,7 +1375,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                         </div>
                       ))}
                     </div>
-                    <button onClick={() => fileInputRef.current?.click()} className="w-full h-9 border border-dashed border-[#eaedf3] rounded-xl flex items-center justify-center gap-1 text-[11px] font-medium text-[#6366f1] hover:bg-[#6366f1]/5 transition-all">
+                    <button onClick={() => fileInputRef.current?.click()} className="w-full h-9 border border-dashed border-[#eaedf3] rounded-xl flex items-center justify-center gap-1 text-[11px] font-medium text-brand-strong hover:bg-brand-strong/5 transition-all">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                       </svg>
@@ -1386,10 +1386,10 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                 {fileList.length === 0 && !(selectedTool === 'html-to-pdf' && htmlOptions.mode === 'url') && (
                   <div className="space-y-2">
                     <div 
-                      className="border-2 border-dashed border-[#eaedf3] rounded-xl p-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#6366f1] hover:bg-[#6366f1]/5 transition-all"
+                      className="border-2 border-dashed border-[#eaedf3] rounded-xl p-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-brand-strong hover:bg-brand-strong/5 transition-all"
                       onClick={() => fileInputRef.current?.click()}
                     >
-                      <div className="w-10 h-10 bg-[#f8fafc] rounded-xl flex items-center justify-center text-[#6366f1] border border-[#eaedf3]">
+                      <div className="w-10 h-10 bg-[#f8fafc] rounded-xl flex items-center justify-center text-brand-strong border border-[#eaedf3]">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                         </svg>
@@ -1425,9 +1425,9 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
               {/* Desktop horizontal resize handle */}
               <div
                 onPointerDown={(e) => { e.preventDefault(); setIsResizing(true); }}
-                className="absolute left-0 top-0 bottom-0 w-3 cursor-ew-resize hover:bg-[#6366f1]/10 flex items-center justify-center group z-50 transition-colors"
+                className="absolute left-0 top-0 bottom-0 w-3 cursor-ew-resize hover:bg-brand-strong/10 flex items-center justify-center group z-50 transition-colors"
               >
-                <div className="w-1 h-12 bg-[#cbd5e1] rounded-full group-hover:bg-[#6366f1]/50 transition-colors" />
+                <div className="w-1 h-12 bg-[#cbd5e1] rounded-full group-hover:bg-brand-strong/50 transition-colors" />
               </div>
 
               <div className={`p-5 border-b border-[#eaedf3] pl-8 rounded-tl-3xl ${
@@ -1521,7 +1521,7 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
                     <div className="flex gap-2">
                       <button 
                         onClick={() => fileInputRef.current?.click()}
-                        className="flex-1 h-9 border border-dashed border-[#eaedf3] rounded-xl flex items-center justify-center gap-1 text-[11px] font-medium text-[#6366f1] hover:bg-[#6366f1]/5 transition-all mt-1"
+                        className="flex-1 h-9 border border-dashed border-[#eaedf3] rounded-xl flex items-center justify-center gap-1 text-[11px] font-medium text-brand-strong hover:bg-brand-strong/5 transition-all mt-1"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -1547,10 +1547,10 @@ export default function SideDrawer({ isOpen, onClose, file, toolId, presentation
               {fileList.length === 0 && !(selectedTool === 'html-to-pdf' && htmlOptions.mode === 'url') && (
                 <div className="space-y-2">
                   <div 
-                    className="border-2 border-dashed border-[#eaedf3] rounded-xl p-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-[#6366f1] hover:bg-[#6366f1]/5 transition-all group"
+                    className="border-2 border-dashed border-[#eaedf3] rounded-xl p-6 flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-brand-strong hover:bg-brand-strong/5 transition-all group"
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <div className="w-10 h-10 bg-[#f8fafc] group-hover:bg-white rounded-xl flex items-center justify-center text-[#6366f1] border border-[#eaedf3] shadow-sm transition-colors">
+                    <div className="w-10 h-10 bg-[#f8fafc] group-hover:bg-white rounded-xl flex items-center justify-center text-brand-strong border border-[#eaedf3] shadow-sm transition-colors">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
                       </svg>

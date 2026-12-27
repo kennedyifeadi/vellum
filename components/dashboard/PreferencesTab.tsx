@@ -91,7 +91,7 @@ export default function PreferencesTab() {
               type="button"
               onClick={() => setTheme('light')}
               className={`p-4 rounded-xl border-2 flex flex-col items-center gap-3 transition-all ${
-                theme === 'light' ? 'border-[#6366f1] bg-[#f8fafc] dark:bg-gray-800' : 'border-[#eaedf3] dark:border-gray-700 hover:border-[#cbd5e1]'
+                theme === 'light' ? 'border-brand-strong bg-[#f8fafc] dark:bg-gray-800' : 'border-[#eaedf3] dark:border-gray-700 hover:border-[#cbd5e1]'
               }`}
             >
               <div className="w-12 h-12 rounded-full bg-[#f1f5f9] flex items-center justify-center text-[#64748b]">
@@ -103,7 +103,7 @@ export default function PreferencesTab() {
               type="button"
               onClick={() => setTheme('dark')}
               className={`p-4 rounded-xl border-2 flex flex-col items-center gap-3 transition-all ${
-                theme === 'dark' ? 'border-[#6366f1] bg-[#f8fafc] dark:bg-gray-800' : 'border-[#eaedf3] dark:border-gray-700 hover:border-[#cbd5e1]'
+                theme === 'dark' ? 'border-brand-strong bg-[#f8fafc] dark:bg-gray-800' : 'border-[#eaedf3] dark:border-gray-700 hover:border-[#cbd5e1]'
               }`}
             >
               <div className="w-12 h-12 rounded-full bg-[#1e293b] flex items-center justify-center text-[#94a3b8]">
@@ -115,7 +115,7 @@ export default function PreferencesTab() {
               type="button"
               onClick={() => setTheme('system')}
               className={`p-4 rounded-xl border-2 flex flex-col items-center gap-3 transition-all ${
-                theme === 'system' ? 'border-[#6366f1] bg-[#f8fafc] dark:bg-gray-800' : 'border-[#eaedf3] dark:border-gray-700 hover:border-[#cbd5e1]'
+                theme === 'system' ? 'border-brand-strong bg-[#f8fafc] dark:bg-gray-800' : 'border-[#eaedf3] dark:border-gray-700 hover:border-[#cbd5e1]'
               }`}
             >
               <div className="w-12 h-12 rounded-full bg-linear-to-br from-[#f1f5f9] to-[#1e293b] flex items-center justify-center text-white border border-[#cbd5e1] dark:border-gray-600">
@@ -141,7 +141,7 @@ export default function PreferencesTab() {
                   onChange={(e) => setAutoDelete(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-10 h-6 bg-[#cbd5e1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#6366f1]"></div>
+                <div className="w-10 h-6 bg-[#cbd5e1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-strong"></div>
               </div>
               <div>
                 <p className="text-[13px] font-bold text-[#111827] dark:text-white">Auto-delete processed files</p>
@@ -169,7 +169,7 @@ export default function PreferencesTab() {
                 type="checkbox" 
                 checked={notifications.email}
                 onChange={(e) => setNotifications({...notifications, email: e.target.checked})}
-                className="w-5 h-5 text-[#6366f1] bg-[#f8fafc] border-[#cbd5e1] rounded focus:ring-[#6366f1]"
+                className="w-5 h-5 text-brand-strong bg-[#f8fafc] border-[#cbd5e1] rounded focus:ring-focus-ring"
               />
             </label>
             <label className="p-6 flex items-center justify-between cursor-pointer group">
@@ -181,7 +181,7 @@ export default function PreferencesTab() {
                 type="checkbox" 
                 checked={notifications.updates}
                 onChange={(e) => setNotifications({...notifications, updates: e.target.checked})}
-                className="w-5 h-5 text-[#6366f1] bg-[#f8fafc] border-[#cbd5e1] rounded focus:ring-[#6366f1]"
+                className="w-5 h-5 text-brand-strong bg-[#f8fafc] border-[#cbd5e1] rounded focus:ring-focus-ring"
               />
             </label>
             <label className="p-6 flex items-center justify-between cursor-pointer group">
@@ -193,7 +193,7 @@ export default function PreferencesTab() {
                 type="checkbox" 
                 checked={notifications.marketing}
                 onChange={(e) => setNotifications({...notifications, marketing: e.target.checked})}
-                className="w-5 h-5 text-[#6366f1] bg-[#f8fafc] border-[#cbd5e1] rounded focus:ring-[#6366f1]"
+                className="w-5 h-5 text-brand-strong bg-[#f8fafc] border-[#cbd5e1] rounded focus:ring-focus-ring"
               />
             </label>
           </div>
@@ -203,7 +203,7 @@ export default function PreferencesTab() {
           <button 
             type="submit"
             disabled={loading}
-            className="h-11 px-8 bg-brand-strong text-on-brand text-[13px] font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-[#6366f1]/20"
+            className="h-11 px-8 bg-brand-strong text-on-brand text-[13px] font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-brand-strong/20"
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

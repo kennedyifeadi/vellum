@@ -115,12 +115,12 @@ export default function ProfileTab() {
                   priority 
                 />
               ) : (
-                <span className="text-2xl font-bold text-[#6366f1]">{user?.name?.charAt(0) || 'U'}</span>
+                <span className="text-2xl font-bold text-brand-strong">{user?.name?.charAt(0) || 'U'}</span>
               )}
               
               {uploading && (
                 <div className="absolute inset-0 bg-white/60 flex items-center justify-center z-10">
-                  <div className="w-6 h-6 border-2 border-[#6366f1] border-t-transparent rounded-full animate-spin" />
+                  <div className="w-6 h-6 border-2 border-brand-strong border-t-transparent rounded-full animate-spin" />
                 </div>
               )}
             </div>
@@ -140,7 +140,7 @@ export default function ProfileTab() {
             <button 
               type="button"
               onClick={handleAvatarClick}
-              className="text-[13px] font-bold text-[#6366f1] hover:text-[#4f46e5] transition-colors"
+              className="text-[13px] font-bold text-brand-strong hover:text-brand-hover transition-colors"
             >
               Change Avatar
             </button>
@@ -157,7 +157,7 @@ export default function ProfileTab() {
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="e.g. Alex Designer"
-              className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-[#6366f1] focus:border-[#6366f1] transition-all"
+              className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-focus-ring focus:border-focus-ring transition-all"
             />
           </div>
 
@@ -199,7 +199,7 @@ export default function ProfileTab() {
               value={currentGoal}
               onChange={(e) => setCurrentGoal(e.target.value)}
               placeholder="e.g. Manage my documents"
-              className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-[#6366f1] focus:border-[#6366f1] transition-all"
+              className="w-full h-11 px-4 rounded-xl border border-[#eaedf3] bg-white text-sm focus:outline-none focus:ring-1 focus:ring-focus-ring focus:border-focus-ring transition-all"
             />
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function ProfileTab() {
           <button 
             type="submit"
             disabled={loading}
-            className="h-11 px-8 bg-brand-strong text-on-brand text-[13px] font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-[#6366f1]/20"
+            className="h-11 px-8 bg-brand-strong text-on-brand text-[13px] font-bold rounded-xl hover:bg-brand-hover disabled:opacity-50 transition-all flex items-center gap-2 shadow-lg shadow-brand-strong/20"
           >
             {loading ? (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />

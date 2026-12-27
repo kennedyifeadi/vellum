@@ -1,3 +1,4 @@
+import { EMAIL_BRAND } from '@/lib/email/brand-colours';
 import { escapeHtml } from '@/lib/email/escape-html';
 
 export const getWelcomeEmailHtml = (name: string, dashboardUrl: string) => `
@@ -25,7 +26,7 @@ export const getWelcomeEmailHtml = (name: string, dashboardUrl: string) => `
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
         .header {
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            background: linear-gradient(135deg, ${EMAIL_BRAND.hover} 0%, ${EMAIL_BRAND.strong} 100%);
             padding: 40px;
             text-align: center;
         }
@@ -47,8 +48,8 @@ export const getWelcomeEmailHtml = (name: string, dashboardUrl: string) => `
             margin-bottom: 16px;
         }
         .mission {
-            background-color: #f3f4ff;
-            border-left: 4px solid #6366f1;
+            background-color: ${EMAIL_BRAND.tint};
+            border-left: 4px solid ${EMAIL_BRAND.strong};
             padding: 20px;
             margin: 24px 0;
             font-style: italic;
@@ -89,7 +90,7 @@ export const getWelcomeEmailHtml = (name: string, dashboardUrl: string) => `
         }
         .cta-button {
             display: block;
-            background: #6366f1;
+            background: ${EMAIL_BRAND.strong};
             color: #ffffff !important;
             padding: 16px 32px;
             border-radius: 12px;
@@ -119,7 +120,7 @@ export const getWelcomeEmailHtml = (name: string, dashboardUrl: string) => `
             font-size: 15px;
         }
         .highlight {
-            color: #6366f1;
+            color: ${EMAIL_BRAND.strong};
             font-weight: 600;
         }
     </style>

@@ -88,7 +88,7 @@ export default function SignupDetailsPage() {
                         name="role"
                         value={formData.role}
                         onChange={handleInputChange}
-                        className="w-full h-12 px-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-[#111827] outline-none transition-all focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/10 appearance-none"
+                        className="w-full h-12 px-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-[#111827] outline-none transition-all focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/10 appearance-none"
                     >
                         <option value="" disabled>Select your role</option>
                         <option value="Software Engineer">Software Engineer</option>
@@ -114,7 +114,7 @@ export default function SignupDetailsPage() {
                   placeholder="What will you use Vellum for?"
                   value={formData.currentGoal}
                   onChange={handleInputChange}
-                  className="w-full h-32 p-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-[#111827] placeholder-[#9ca3af] outline-none transition-all focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/10 resize-none"
+                  className="w-full h-32 p-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-[#111827] placeholder-[#9ca3af] outline-none transition-all focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/10 resize-none"
                 />
                 <span className="text-[10px] text-[#9ca3af] mr-1">
                     {formData.currentGoal.length}/140 characters
@@ -129,8 +129,8 @@ export default function SignupDetailsPage() {
 
         <div className="w-full mt-10 border-t border-[#f1f1f1] pt-4 flex items-center">
             <div className="flex items-center gap-2">
-                <div className="w-16 h-1.5 bg-[#f3f4ff] rounded-full overflow-hidden">
-                    <div className="w-full h-full bg-[#6366f1] rounded-full" />
+                <div className="w-16 h-1.5 bg-brand-tint rounded-full overflow-hidden">
+                    <div className="w-full h-full bg-brand-strong rounded-full" />
                 </div>
                 <span className="text-[11px] font-medium text-[#6b7280]">Step 3 of 3</span>
             </div>

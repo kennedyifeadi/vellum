@@ -105,7 +105,7 @@ export default function ContactFormSection() {
               rows={5}
               value={formData.message}
               onChange={(e) => setFormData({...formData, message: e.target.value})}
-              className="w-full p-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-ink placeholder-ink-disabled outline-none transition-all duration-200 focus:border-brand focus:ring-2 focus:ring-brand/10 hover:border-border-strong resize-none"
+              className="w-full p-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-ink placeholder-ink-disabled outline-none transition-all duration-200 focus:border-brand-strong focus:ring-2 focus:ring-brand-strong/10 hover:border-border-strong resize-none"
             ></textarea>
 
             {status === 'error' && (

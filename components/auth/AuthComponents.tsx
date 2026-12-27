@@ -8,8 +8,8 @@ export const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-[#f8f9ff] relative overflow-hidden">
       {/* Soft Premium Background Gradients */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#e0e7ff] rounded-full blur-[120px] opacity-60 animate-pulse" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#f5f3ff] rounded-full blur-[120px] opacity-60 animate-pulse" />
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-tint-strong rounded-full blur-[120px] opacity-60 animate-pulse" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-tint rounded-full blur-[120px] opacity-60 animate-pulse" />
       
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
@@ -36,7 +36,7 @@ export const AuthInput: React.FC<React.InputHTMLAttributes<HTMLInputElement> & {
     <div className="relative w-full group">
       <input
         {...props}
-        className="w-full h-12 px-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-[#111827] placeholder-[#9ca3af] outline-none transition-all duration-200 focus:border-[#6366f1] focus:ring-2 focus:ring-[#6366f1]/10 group-hover:border-[#d1d5db]"
+        className="w-full h-12 px-4 bg-[#f9fafb] border border-[#e5e7eb] rounded-xl text-[#111827] placeholder-[#9ca3af] outline-none transition-all duration-200 focus:border-focus-ring focus:ring-2 focus:ring-focus-ring/10 group-hover:border-[#d1d5db]"
       />
       {icon && (
         <div className="absolute right-4 top-1/2 -translate-y-1/2 text-[#9ca3af]">
@@ -70,7 +70,7 @@ export const AuthButton: React.FC<React.ButtonHTMLAttributes<HTMLButtonElement>>
   return (
     <button
       {...props}
-      className="w-full h-12 bg-brand-strong text-on-brand font-semibold rounded-xl transition-all duration-200 hover:bg-brand-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-[#6366f1]/20"
+      className="w-full h-12 bg-brand-strong text-on-brand font-semibold rounded-xl transition-all duration-200 hover:bg-brand-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-brand-strong/20"
     >
       {children}
     </button>

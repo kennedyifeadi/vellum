@@ -50,7 +50,7 @@ export default function BillingTab() {
         {/* Current Plan */}
         <section className="bg-white border border-[#eaedf3] rounded-2xl overflow-hidden shadow-sm relative">
           {isPro && (
-            <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-[#6366f1] to-[#818cf8]" />
+            <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-brand-strong to-brand-strong/50" />
           )}
           <div className="p-6 border-b border-[#eaedf3] flex items-center justify-between">
             <div>
@@ -61,12 +61,12 @@ export default function BillingTab() {
             </div>
             {!isPro ? (
               <button 
-                className="h-9 px-4 bg-brand-strong text-on-brand text-[12px] font-bold rounded-lg hover:bg-brand-hover transition-all flex items-center gap-2 shadow-sm shadow-[#6366f1]/20"
+                className="h-9 px-4 bg-brand-strong text-on-brand text-[12px] font-bold rounded-lg hover:bg-brand-hover transition-all flex items-center gap-2 shadow-sm shadow-brand-strong/20"
               >
                 Upgrade Plan
               </button>
             ) : (
-              <span className="px-3 py-1 bg-[#e0e7ff] text-[#4f46e5] text-[11px] font-bold rounded-full">
+              <span className="px-3 py-1 bg-brand-tint text-brand-strong text-[11px] font-bold rounded-full">
                 Active Subscription
               </span>
             )}
@@ -101,7 +101,7 @@ export default function BillingTab() {
                 <h3 className="text-sm font-bold text-[#111827]">Payment Method</h3>
                 <p className="text-[13px] text-[#6b7280] mt-1">Your primary card for subscription renewals.</p>
               </div>
-              <button className="text-[12px] font-bold text-[#6366f1] hover:text-[#4f46e5] transition-colors">
+              <button className="text-[12px] font-bold text-brand-strong hover:text-brand-hover transition-colors">
                 Update
               </button>
             </div>

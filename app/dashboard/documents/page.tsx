@@ -219,7 +219,7 @@ export default function DocumentsPage() {
 
   const storagePercent = storage ? Math.min(100, (storage.usedBytes / storage.limitBytes) * 100) : 0;
   const retentionDays = storage ? storageLimits(storage.plan).retentionDays : null;
-  const storageColor = storagePercent > 85 ? 'bg-[#ef4444]' : storagePercent > 60 ? 'bg-[#f97316]' : 'bg-[#6366f1]';
+  const storageColor = storagePercent > 85 ? 'bg-[#ef4444]' : storagePercent > 60 ? 'bg-[#f97316]' : 'bg-brand-strong';
 
   const urgencyClass = { normal: 'bg-[#f3f4f6] text-[#6b7280]', warn: 'bg-[#fef3c7] text-[#d97706]', critical: 'bg-[#fee2e2] text-[#dc2626]' };
 
@@ -241,7 +241,7 @@ export default function DocumentsPage() {
           <div className="flex-1 bg-white border border-[#eaedf3] rounded-2xl p-4 shadow-[0_1px_4px_rgba(0,0,0,0.02)]">
             <div className="flex justify-between items-center mb-2">
               <span className="text-xs font-semibold text-[#374151]">Storage Usage</span>
-              {storage && <span className="text-[11px] font-bold text-[#6366f1]">{Math.round(storagePercent)}%</span>}
+              {storage && <span className="text-[11px] font-bold text-brand-strong">{Math.round(storagePercent)}%</span>}
             </div>
             <div className="h-2 bg-[#f3f4f6] rounded-full overflow-hidden mb-2">
               <div className={`h-full rounded-full transition-all duration-500 ${storageColor}`} style={{ width: `${storagePercent}%` }}/>
@@ -249,7 +249,7 @@ export default function DocumentsPage() {
             {storage && (
               <p className="text-[11px] text-[#6b7280]">
                 {fmtBytes(storage.usedBytes)} of {fmtBytes(storage.limitBytes)} used{' '}
-                <span className="ml-1 px-1.5 py-0.5 bg-[#eef2ff] text-[#6366f1] text-[10px] font-semibold rounded-full">{storage.plan}</span>
+                <span className="ml-1 px-1.5 py-0.5 bg-brand-tint text-brand-strong text-[10px] font-semibold rounded-full">{storage.plan}</span>
               </p>
             )}
           </div>
@@ -257,7 +257,7 @@ export default function DocumentsPage() {
           <button
             onClick={e => { e.stopPropagation(); fileInputRef.current?.click(); }}
             disabled={uploading}
-            className="h-[72px] px-6 bg-brand-strong text-on-brand text-xs font-semibold rounded-2xl hover:bg-brand-hover disabled:opacity-60 transition-colors flex flex-col items-center justify-center gap-1.5 shadow-sm shadow-[#6366f1]/20 min-w-[130px]"
+            className="h-[72px] px-6 bg-brand-strong text-on-brand text-xs font-semibold rounded-2xl hover:bg-brand-hover disabled:opacity-60 transition-colors flex flex-col items-center justify-center gap-1.5 shadow-sm shadow-brand-strong/20 min-w-[130px]"
           >
             {uploading ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"/> : (
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
@@ -270,12 +270,12 @@ export default function DocumentsPage() {
         <div>
           <p className="text-[10px] font-semibold text-[#9ca3af] uppercase tracking-wider mb-3">Quick Access</p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <Link href="/dashboard/recent" className="bg-white border border-[#eaedf3] rounded-xl p-4 flex items-center gap-3 hover:border-[#c7d2fe] hover:bg-[#fafbff] transition-all group">
+            <Link href="/dashboard/recent" className="bg-white border border-[#eaedf3] rounded-xl p-4 flex items-center gap-3 hover:border-brand-strong/30 hover:bg-[#fafbff] transition-all group">
               <div className="w-10 h-10 rounded-xl bg-[#fff7ed] text-[#f97316] flex items-center justify-center shrink-0">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               </div>
               <div>
-                <p className="text-xs font-bold text-[#111827] group-hover:text-[#4f46e5] transition-colors">Recent Conversions</p>
+                <p className="text-xs font-bold text-[#111827] group-hover:text-brand-strong transition-colors">Recent Conversions</p>
                 <p className="text-[10px] text-[#9ca3af] mt-0.5">View converted files</p>
               </div>
             </Link>
@@ -300,7 +300,7 @@ export default function DocumentsPage() {
                   {starredTools.length === 0 ? (
                     <div className="p-4 text-center">
                       <p className="text-xs text-[#6b7280] mb-2">No starred tools yet.</p>
-                      <Link href="/dashboard/library" className="text-xs text-[#6366f1] font-semibold hover:underline">Go to Tools Library →</Link>
+                      <Link href="/dashboard/library" className="text-xs text-brand-strong font-semibold hover:underline">Go to Tools Library →</Link>
                     </div>
                   ) : (
                     <div className="max-h-52 overflow-y-auto divide-y divide-[#f3f4f6]">
@@ -328,7 +328,7 @@ export default function DocumentsPage() {
                 });
                 showToast('Feature coming soon!', 'info');
               }}
-              className="bg-white border border-dashed border-[#eaedf3] rounded-xl p-4 flex items-center gap-3 opacity-60 hover:opacity-100 hover:border-[#6366f1] transition-all cursor-pointer group"
+              className="bg-white border border-dashed border-[#eaedf3] rounded-xl p-4 flex items-center gap-3 opacity-60 hover:opacity-100 hover:border-brand-strong transition-all cursor-pointer group"
             >
               <div className="w-10 h-10 rounded-xl bg-[#eff6ff] text-[#3b82f6] flex items-center justify-center shrink-0">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -358,10 +358,10 @@ export default function DocumentsPage() {
                 <svg className="absolute right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 text-[#9ca3af] pointer-events-none" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/></svg>
               </div>
               <div className="flex items-center gap-0.5 bg-[#f8fafc] border border-[#eaedf3] rounded-lg p-0.5">
-                <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white shadow-sm text-[#4f46e5]' : 'text-[#9ca3af]'}`}>
+                <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-white shadow-sm text-brand-strong' : 'text-[#9ca3af]'}`}>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z M14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z M4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2z M14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
                 </button>
-                <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-md transition-colors ${viewMode === 'list' ? 'bg-white shadow-sm text-[#4f46e5]' : 'text-[#9ca3af]'}`}>
+                <button onClick={() => setViewMode('list')} className={`p-1.5 rounded-md transition-colors ${viewMode === 'list' ? 'bg-white shadow-sm text-brand-strong' : 'text-[#9ca3af]'}`}>
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
               </div>
@@ -372,7 +372,7 @@ export default function DocumentsPage() {
             /* Empty state */
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-[#e5e7eb] rounded-2xl p-12 flex flex-col items-center text-center bg-[#fafafa] cursor-pointer hover:border-[#c7d2fe] hover:bg-[#fafbff] transition-all group"
+              className="border-2 border-dashed border-[#e5e7eb] rounded-2xl p-12 flex flex-col items-center text-center bg-[#fafafa] cursor-pointer hover:border-brand-strong/30 hover:bg-[#fafbff] transition-all group"
             >
               <div className="w-16 h-16 rounded-full bg-[#ede9fe] flex items-center justify-center mb-4 group-hover:bg-[#ddd6fe] transition-colors">
                 <svg className="w-8 h-8 text-[#8b5cf6]" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
@@ -392,9 +392,9 @@ export default function DocumentsPage() {
                 const expiry = getExpiryLabel(doc.expiresAt, now);
                 const tools = TOOL_MAP[fileExt(doc.fileName)]?.all ?? [];
                 return (
-                  <div key={doc._id} onClick={() => toggleSelect(doc._id)} className={`relative bg-white border rounded-xl p-3 flex flex-col gap-2 cursor-pointer transition-all hover:shadow-md group ${isSelected ? 'border-[#6366f1] ring-2 ring-[#6366f1]/20' : 'border-[#eaedf3] hover:border-[#c7d2fe]'}`}>
+                  <div key={doc._id} onClick={() => toggleSelect(doc._id)} className={`relative bg-white border rounded-xl p-3 flex flex-col gap-2 cursor-pointer transition-all hover:shadow-md group ${isSelected ? 'border-brand-strong ring-2 ring-brand-strong/20' : 'border-[#eaedf3] hover:border-brand-strong/30'}`}>
                     {/* Checkbox */}
-                    <div className={`absolute top-2 left-2 w-4 h-4 rounded border flex items-center justify-center z-10 transition-all ${isSelected ? 'bg-[#6366f1] border-[#6366f1]' : 'border-[#d1d5db] bg-white opacity-0 group-hover:opacity-100'}`}>
+                    <div className={`absolute top-2 left-2 w-4 h-4 rounded border flex items-center justify-center z-10 transition-all ${isSelected ? 'bg-brand-strong border-brand-strong' : 'border-[#d1d5db] bg-white opacity-0 group-hover:opacity-100'}`}>
                       {isSelected && <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>}
                     </div>
                     {/* File icon/Thumbnail */}
@@ -473,8 +473,8 @@ export default function DocumentsPage() {
                 const expiry = getExpiryLabel(doc.expiresAt, now);
                 const tools = TOOL_MAP[ext]?.all ?? [];
                 return (
-                  <div key={doc._id} onClick={() => toggleSelect(doc._id)} className={`grid grid-cols-[auto_1fr_80px_100px_110px_130px] px-4 h-14 items-center border-b border-[#f8fafc] last:border-0 cursor-pointer transition-colors hover:bg-[#fafbff] ${isSelected ? 'bg-[#eef2ff]' : ''}`}>
-                    <div className={`w-4 h-4 rounded border mr-3 flex items-center justify-center shrink-0 ${isSelected ? 'bg-[#6366f1] border-[#6366f1]' : 'border-[#d1d5db]'}`}>
+                  <div key={doc._id} onClick={() => toggleSelect(doc._id)} className={`grid grid-cols-[auto_1fr_80px_100px_110px_130px] px-4 h-14 items-center border-b border-[#f8fafc] last:border-0 cursor-pointer transition-colors hover:bg-[#fafbff] ${isSelected ? 'bg-brand-tint' : ''}`}>
+                    <div className={`w-4 h-4 rounded border mr-3 flex items-center justify-center shrink-0 ${isSelected ? 'bg-brand-strong border-brand-strong' : 'border-[#d1d5db]'}`}>
                       {isSelected && <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>}
                     </div>
                     <div className="flex items-center gap-2 min-w-0">
@@ -524,7 +524,7 @@ export default function DocumentsPage() {
       {/* Multi-select action bar */}
       {selected.size > 0 && (
         <div className="absolute bottom-4 left-4 right-4 pointer-events-none flex justify-center">
-          <div className="bg-brand-strong text-on-brand rounded-2xl px-5 py-3 flex items-center gap-5 shadow-lg shadow-[#6366f1]/30 pointer-events-auto">
+          <div className="bg-brand-strong text-on-brand rounded-2xl px-5 py-3 flex items-center gap-5 shadow-lg shadow-brand-strong/30 pointer-events-auto">
             <span className="text-xs font-bold">{selected.size} item{selected.size !== 1 ? 's' : ''} selected</span>
             <div className="w-px h-4 bg-white/30"/>
             <button onClick={handleDeleteSelected} className="flex flex-col items-center gap-0.5 hover:opacity-80 transition-opacity">
